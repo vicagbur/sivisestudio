@@ -1074,3 +1074,217 @@ a {
         font-size: 2.4rem;
     }
 }
+
+/* ==========================================
+   PROJECT CASE STUDY PAGES (vAdvent / SiviseCraft)
+   ========================================== */
+.case-breadcrumb {
+    padding: 18px 40px;
+    background-color: var(--accent-gray);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.case-breadcrumb a {
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dark);
+}
+
+.case-breadcrumb a:hover {
+    color: var(--primary-red);
+}
+
+.case-metrics-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--border-width);
+    background-color: var(--grid-black);
+}
+
+.case-metric-cell {
+    background-color: var(--bg-white);
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.case-metric-value {
+    font-family: var(--font-heading);
+    font-size: 2.4rem;
+    line-height: 1;
+    letter-spacing: 0.03em;
+}
+
+.case-metric-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.85;
+}
+
+.case-gallery-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: var(--border-width);
+    background-color: var(--grid-black);
+}
+
+.case-gallery-cell {
+    background-color: var(--bg-white);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.case-gallery-cell img {
+    width: 100%;
+    height: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    border: 3px solid var(--grid-black);
+    display: block;
+}
+
+.case-gallery-caption {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.case-content-row {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: var(--border-width);
+    background-color: var(--grid-black);
+}
+
+.case-story-cell {
+    background-color: var(--bg-white);
+    padding: 56px 48px;
+}
+
+.case-story-cell h2 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+}
+
+.case-story-cell p {
+    margin-bottom: 18px;
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+.case-story-cell blockquote {
+    border-left: 6px solid var(--primary-red);
+    padding-left: 20px;
+    margin: 28px 0;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--text-dark);
+}
+
+.case-stack-cell {
+    background-color: #f7f5f0;
+    padding: 56px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.case-stack-cell h3 {
+    font-size: 2rem;
+    text-transform: uppercase;
+}
+
+.stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.stack-pill {
+    padding: 6px 14px;
+    border: 2px solid var(--grid-black);
+    background-color: var(--bg-white);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.case-next-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--border-width);
+    background-color: var(--grid-black);
+}
+
+.case-next-card {
+    background-color: var(--bg-white);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.case-next-card:hover {
+    background-color: var(--primary-yellow);
+}
+
+.case-next-card h3 {
+    font-size: 2.1rem;
+}
+
+/* Featured flagship badge on index.html */
+.project-card-link {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+}
+
+.flagship-badge {
+    display: inline-block;
+    background-color: var(--grid-black);
+    color: var(--bg-white);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    margin-bottom: 10px;
+    align-self: flex-start;
+}
+
+@media (max-width: 991px) {
+    .case-metrics-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .case-gallery-row,
+    .case-content-row,
+    .case-next-row {
+        grid-template-columns: 1fr;
+    }
+    .case-story-cell,
+    .case-stack-cell {
+        padding: 40px 28px;
+    }
+}
+
+@media (max-width: 600px) {
+    .case-metrics-row {
+        grid-template-columns: 1fr;
+    }
+}
