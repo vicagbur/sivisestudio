@@ -1,23 +1,33 @@
 // Sivise Studio — SPA Logic (Mondrian Clásico Style)
 
-// --- Database of Projects & Blog posts ---
+// --- Database of Projects & Blog posts (Migrado 1:1 con textos e imágenes originales) ---
 const contentData = {
+    "guti-tenia-razon": {
+        title: "Guti tenía razón",
+        meta: "BLOG 2026 • MANIFIESTO \"HAZ\"",
+        color: "var(--primary-red)",
+        body: `
+            <img src="img/blog_guti_1.jpg" alt="Guti tenía razón - HAZ" style="width:100%; max-height:380px; object-fit:cover; border:3px solid #0C0D0F; margin-bottom:20px;">
+            <p>José María Gutiérrez Hernández, aka Guti, siempre tuvo razón. De manera muy sutil, el mejor consejo que me podían haber dado siempre estuvo detrás de este grandísimo jugador. Literalmente. Porque no hay mejor consejo que decirle a alguien <strong>"HAZ"</strong>.</p>
+            <p>Por muchas ideas que apuntes en libretas Moleskines, en páginas de Notion o en Apple Notes, hasta que no lo lleves a cabo, hasta que no lo hagas, será sólo una idea. Y sería una pena gastar la única vida que tenemos en no hacer las cosas que se nos ocurren. Porque es mucho mejor fallar, equivocarse, fracasar llevando a cabo una idea que tuviste un día, que tener siempre la duda de <em>"y si…?"</em>.</p>
+            <p>Así que este 2026 me imprimí un letrero para mi escritorio con tres letras que me recordaran que ante la duda, hay que hacer.</p>
+            <img src="img/blog_guti_2.jpg" alt="Letrero impreso en 3D HAZ" style="width:100%; max-height:340px; object-fit:cover; border:3px solid #0C0D0F; margin:18px 0;">
+            <p>¿Es la solución a todo? Evidentemente no, pero tampoco tenemos nada que perder. Y paralizarnos, no hacer nada, dejar que las ideas se olviden en un papel no va a cambiar el mundo.</p>
+            <blockquote>"Así que ante la duda, haz caso a Guti y HAZ."</blockquote>
+        `
+    },
     "abonoteatro": {
         title: "Abonoteatro al día",
         meta: "PROYECTO #1 • BOT & APP",
         color: "var(--primary-yellow)",
         body: `
-            <p>Programar sirve, sobre todo, para solucionar problemas del día a día. Y gracias a una complicación, volví a programar después de muchos años, consiguiendo que más de 8.000 personas se suscribieran a mi canal de Telegram y mi primera app tuviera más de 2.000 descargas en sus pocas semanas de vida.</p>
+            <img src="img/blog_abonoteatro.png" alt="Abonoteatro al día" style="width:100%; max-height:320px; object-fit:cover; border:3px solid #0C0D0F; margin-bottom:20px;">
             <p>Tras muchos años sin programar, con muchas ideas en la cabeza y con una crisis personal tremenda, este proyecto me ayudó a salir del pozo en el que estaba y me volvió a conectar con el niño que quería programar.</p>
-            
-            <blockquote>"Lo que empezó siendo un sideproject de automatización personal se convirtió en la fuente de información de una comunidad entera en Madrid."</blockquote>
-            
-            <p><strong>¿Qué es Abonoteatro?</strong><br>Abonoteatro es un bono anual en Madrid que te permite comprar entradas de cine, teatro, espectáculos y musicales por tan solo 3,50€ por entrada. Un chollo absoluto.</p>
-            <p>A principios de 2023 empezamos a usarlo en casa, pero nos dimos cuenta de que era casi imposible enterarse de cuándo publicaban nuevos eventos de alta demanda antes de que se agotaran. Para solucionarlo, creé un pequeño script en Python que monitorizaba su web y enviaba alertas automáticas a un canal público de Telegram. El canal creció de forma orgánica y masiva, superando los 8.000 suscriptores.</p>
-            
-            <p>En verano de 2023 decidí dar el paso de crear una aplicación completa. Aprendí Flutterflow mediante cursos de la comunidad de NoCodeHackers, diseñé la app desde cero y la publiqué en las tiendas oficiales. Fue un éxito rotundo: más de 2.000 descargas en apenas dos semanas.</p>
-            
-            <p><strong>El cierre y los aprendizajes</strong><br>Por cuestiones de políticas de uso de datos de Abonoteatro y para no arriesgar mi suscripción personal, decidí apagar el bot y retirar la app de las tiendas de forma voluntaria. Aunque fue un final agridulce, este proyecto fue el detonante para reconectarme profesionalmente con el software y la creación de MVP digitales independientes.</p>
+            <p><a href="https://www.abonoteatro.com/" target="_blank" rel="noopener noreferrer"><strong>Abonoteatro</strong></a> es un bono que hay en Madrid que, una vez lo adquieres, te permite comprar entradas de cine, teatro, magia, musicales por tan sólo 3,50€. Un chollo.</p>
+            <p>A principios de 2023 empezamos a usarlo, pero nos encontramos con que era difícil enterarse de las novedades que iban publicando, así que hice un pequeño programa en Python para monitorizar su web integrado con un bot de Telegram para que me avisara de las novedades en un canal público. Lo que empezó siendo un sideproject personal, se convirtió en la fuente de información de más de <strong>8.000 suscriptores</strong> del canal de Telegram.</p>
+            <p>En verano de 2023, me tuve que llevar de vacaciones mi pequeña Raspberry porque no podía dejar a tanta gente tirada sin saber si habían sacado entradas para Malinche. Y ese verano decidí que era el momento de dar el paso. Gracias a los cursos de <a href="https://nocodehackers.es/" target="_blank" rel="noopener noreferrer"><strong>NoCodeHackers</strong></a>, monté una web en Framer para divulgar el proyecto (y pedir algo de colaboración económica que los servidores no se pagan solos). Y creé mi primera app en Flutterflow, diseñada y desarrollada desde 0 por mí. Todo un logro.</p>
+            <p>La app tuvo bastante buena acogida, con más de <strong>2.000 descargas</strong> en apenas dos semanas. Pero finalmente, tuve que "apagar" la app y el bot porque estaba infringiendo las normas de Abonoteatro y poniendo en riesgo mi suscripción, además de perjudicando a todos los abonados que no habían encontrado ni mi app ni mi canal.</p>
+            <blockquote>"Y aunque ese fue el último capítulo del bot que se hizo mayor y se convirtió en una app, este proyecto fue el detonante de que algo dentro de mí hiciera 'click'."</blockquote>
         `
     },
     "meninas": {
@@ -25,18 +35,10 @@ const contentData = {
         meta: "PROYECTO #2 • IMPRESIÓN 3D",
         color: "var(--primary-red)",
         body: `
-            <p>El mejor regalo que se le puede hacer a alguien que adora el cuadro de "Las Meninas" es una lámpara-cuadro. Ilumina el salón y el alma.</p>
-            <p>Desde que descubrí la impresión 3D hace años, llevo repitiendo la misma frase: <em>"Es la nueva revolución industrial, a la altura de lo que fue Internet"</em>. Después de mucha experimentación personal y tras adquirir mi primera impresora, empecé a fabricar piezas funcionales y artísticas.</p>
-            
-            <p><strong>¿Cómo funciona el proceso?</strong><br>Una litofanía es una proyección tridimensional de una imagen en escala de grises. Mediante la variación del grosor del plástico extruido, las zonas más gruesas bloquean la luz y las delgadas la dejan pasar, generando una imagen fotográfica en blanco y negro al iluminarse a contraluz.</p>
-            
-            <p>Para este proyecto:</p>
-            <ul>
-                <li>Procesé la imagen del cuadro de "Las Meninas" de Velázquez para adaptarlo a un perfil litofánico óptimo.</li>
-                <li>Diseñé marcos y soportes estructurales profundos en Fusion 360 adaptados al tamaño de los marcos estándar Ribba de Ikea.</li>
-                <li>Monté un sistema interno de retroiluminación LED con distribución de luz difusa para evitar puntos ciegos en la litofanía.</li>
-            </ul>
-            <p>El resultado es una pieza de diseño única que une las artes clásicas, el modelado digital y la fabricación aditiva.</p>
+            <img src="img/blog_meninas.jpg" alt="Cuadro lámpara Las Meninas" style="width:100%; max-height:380px; object-fit:cover; border:3px solid #0C0D0F; margin-bottom:20px;">
+            <p>Desde que descubrí la impresión 3D hace años, llevo repitiendo el mismo discurso: <em>"Es la nueva revolución, a la altura de Internet"</em>. Evidentemente nadie me ha hecho ni caso a esa frase lapidaria, pero yo sigo erre que erre. Hasta que por fin, conseguí tener una impresora 3D y hacer magia con ella.</p>
+            <p>Una de las primeras cosas que hice fue una litofanía, que es… <a href="https://es.wikipedia.org/wiki/Litofan%C3%ADa" target="_blank" rel="noopener noreferrer"><strong>Mejor pásate por la Wikipedia que lo explican mejor que yo</strong></a>. Y como no sabía de qué hacerla, pensé en probar con el cuadro de "Las Meninas" y, si me salía bien, meterlo en un marco del Ikea, con una tira LED y <em>voilà</em>, aquí tenemos mi primer cuadro-lámpara.</p>
+            <p>Si quieres hacerte una, prueba a entrar <a href="https://3dwork.io/litofania/" target="_blank" rel="noopener noreferrer"><strong>en esta web</strong></a> para generar la tuya.</p>
         `
     },
     "warai": {
@@ -44,17 +46,11 @@ const contentData = {
         meta: "PROYECTO #3 • INTELIGENCIA ARTIFICIAL",
         color: "var(--primary-blue)",
         body: `
-            <p>Que a los 42 años siendo informático aún no hubiera participado en ningún hackaton, tenía delito. Así que justo antes de pasar a la versión 4.3 de mi carrera, decidí inscribirme en el <em>"AI for Good Hackaton"</em> organizado por la comunidad global de Flutterflow.</p>
-            <p>El objetivo del hackaton era crear soluciones que aportaran valor a la sociedad utilizando inteligencia artificial. Diseñé <strong>warai</strong> ("sonrisa" en japonés) como un bot de acompañamiento mental en situaciones de crisis de ansiedad leve.</p>
-            
-            <p><strong>El desarrollo con Inteligencia Artificial:</strong></p>
-            <p>Decidí ir a por todas con la IA y dejarme guiar por ella en múltiples aspectos del branding y diseño:</p>
-            <ul>
-                <li>El nombre, la combinación cromática de la app y la descripción del logotipo fueron creados en base a prompts refinados con ChatGPT.</li>
-                <li>El logotipo final se generó y depuró con herramientas de generación de imágenes vectoriales basadas en IA.</li>
-                <li>La app hace llamadas a la API de OpenAI para analizar un prompt libre en el que el usuario describe detalladamente su estado emocional, y devuelve un mensaje de guía de respiración, calma y palabras empáticas adaptadas a la edad indicada por el usuario.</li>
-            </ul>
-            <p>Aunque el MVP funcionó a la perfección técnicamente, decidí no publicarla en producción porque la salud mental es un tema delicado que requiere alta precisión y consideré que la IA requería de mayor supervisión profesional. Sin embargo, demostró la viabilidad de crear prototipos de apps con IA en tiempo récord.</p>
+            <img src="img/blog_warai.png" alt="Logo de warai" style="width:220px; display:block; margin:0 auto 20px; border:3px solid #0C0D0F;">
+            <p>Tenía muchas ganas de probar a hacer una app integrada con la IA. Y cuando vi el anuncio del hackaton de Flutterflow no dudé en que era la excusa perfecta para hacer una pequeña prueba de concepto. Y puestos a tener que usar la IA en la app, probé a usarla para mucho más: tanto el logo, como los colores y el nombre de la app están elegidos tras preguntarle a ChatGPT.</p>
+            <p>Tenía claro que quería usar la app para ayudar en el tema de la salud mental. En momentos en los que uno tiene un ataque de ansiedad, necesitas respirar y escuchar buenas palabras que te ayuden y te guíen para salir de ahí. Así que con esa intención desarrollé <strong>warai</strong>. "warai" significa sonrisa en japonés, que es un símbolo universal de la felicidad o del humor. Y esa sonrisa también está reflejada en el logo.</p>
+            <p>La app consiste en una serie de preguntas rápidas y una más larga en la que el usuario puede contestar cómo se siente. La app le intentará calmar y guiar, dándole comprensión, y en un lenguaje propio de la edad del usuario.</p>
+            <p>No llegué a publicar la app pese a que el MVP funcionaba perfectamente porque creo que el tema de la salud mental es algo con lo que no se debe jugar, y la IA necesitaba más entrenamiento para que sus respuestas fueran confiables. Quizás en el futuro, warai nos acompañe en esos momentos tan chungos.</p>
         `
     },
     "expositor-friends": {
