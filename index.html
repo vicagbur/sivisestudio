@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sivise Studio — Desarrollo Web, Apps & NoCode</title>
+    <meta name="description" content="¿Tienes una idea y no sabes cómo llevarla a cabo? Te ayudamos a hacer realidad tu web, app o MVP usando programación y herramientas NoCode.">
+    <meta name="keywords" content="desarrollo web, apps móviles, nocode, lowcode, MVP, programación, consultoría informática, sivise studio, madrid">
+    
+    <!-- Open Graph / Facebook -->
+    <link rel="canonical" href="https://www.sivisestudio.es/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.sivisestudio.es/">
+    <meta property="og:title" content="Sivise Studio — Desarrollo Web, Apps &amp; NoCode">
+    <meta property="og:description" content="¿Tienes una idea y no sabes cómo llevarla a cabo? Te ayudamos a montar tu app, web, MVP y lo que necesites.">
+    <meta property="og:image" content="https://www.sivisestudio.es/img/logo.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main Grid Container (Mondrian Grid Layout) -->
+    <div class="mondrian-container">
+
+        <!-- Navigation Row -->
+        <header id="main-header" class="grid-cell nav-cell">
+            <div class="logo-container">
+                <a href="#inicio">
+                    <img src="img/logo.png" alt="Sivise Studio" class="logo-image">
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="#que-hacemos" id="nav-link-que-hacemos">Qué hacemos</a>
+                <a href="#clientes" id="nav-link-clientes">Clientes</a>
+                <a href="#proyectos" id="nav-link-proyectos">Proyectos</a>
+                <a href="#contacto" id="nav-link-contacto" class="nav-cta">Contacto</a>
+            </nav>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </header>
+
+        <!-- Mobile Navigation Overlay -->
+        <div class="mobile-nav" id="mobile-nav">
+            <a href="#que-hacemos" class="mobile-nav-link">Qué hacemos</a>
+            <a href="#clientes" class="mobile-nav-link">Clientes</a>
+            <a href="#proyectos" class="mobile-nav-link">Proyectos</a>
+            <a href="#contacto" class="mobile-nav-link mobile-nav-cta">Contacto</a>
+        </div>
+
+        <!-- HERO SECTION -->
+        <section id="inicio" class="grid-row hero-row">
+            <div class="grid-cell hero-intro">
+                <span class="kicker">Desarrollo Tecnológico & Prototipado</span>
+                <h1>Te acompañamos en el viaje <span class="highlight-yellow">desde la idea</span> hasta el proyecto.</h1>
+                <p>Ayudamos a emprendedores, profesionales y empresas locales a hacer realidad su web, app o MVP combinando la potencia de la programación clásica con la agilidad del NoCode.</p>
+                <div class="hero-actions">
+                    <a href="#contacto" class="btn btn-red">Trabajemos juntos</a>
+                    <a href="#proyectos" class="btn btn-outline">Ver proyectos</a>
+                </div>
+            </div>
+            <div class="grid-cell hero-graphic-1 red-bg"></div>
+            <div class="grid-cell hero-graphic-2 blue-bg"></div>
+            <div class="grid-cell hero-graphic-3 yellow-bg">
+                <div class="bebas-watermark">STUDIO</div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: QUÉ HACEMOS (SERVICIOS) -->
+        <section id="que-hacemos" class="services-section">
+            <div class="grid-cell section-title-cell">
+                <h2>¿QUÉ HACEMOS?</h2>
+                <p class="section-subtitle">Servicios informáticos diseñados para dar forma y acelerar tus proyectos digitales.</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Servicio 1: Webs -->
+                <div class="grid-cell service-card border-top-yellow">
+                    <div class="service-icon icon-yellow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    </div>
+                    <h3>Webs a medida</h3>
+                    <p>Tendrás tu web completa, la landing page para tu MVP o lo que necesites. Desarrolladas con las mejores herramientas para que después, si quieres, puedas gestionar y modificar el contenido de forma autónoma.</p>
+                </div>
+
+                <!-- Servicio 2: Apps -->
+                <div class="grid-cell service-card border-top-blue">
+                    <div class="service-icon icon-blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                    </div>
+                    <h3>Apps Móviles</h3>
+                    <p>¿Necesitas una aplicación móvil? ¿No sabes si tu público objetivo está en Android o en iOS? No te preocupes: desarrollamos tu app multiplataforma para que funcione nativamente en Android, iOS y Web.</p>
+                </div>
+
+                <!-- Servicio 3: Diseño -->
+                <div class="grid-cell service-card border-top-red">
+                    <div class="service-icon icon-red">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"></path><path d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18Z"></path></svg>
+                    </div>
+                    <h3>Diseño de Producto</h3>
+                    <p>Te ayudamos con el diseño de tu producto o tu marca. Trabajamos de la mano en todos los elementos visuales: desde la creación del logotipo hasta la selección de la tipografía y colores que mejor transmiten tus valores.</p>
+                </div>
+
+                <!-- Servicio 4: NoCode y LowCode -->
+                <div class="grid-cell service-card">
+                    <div class="service-icon icon-gray">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    </div>
+                    <h3>NoCode & LowCode</h3>
+                    <p>Aunque soy informático y programador nativo, creo firmemente en el poder de las herramientas NoCode y LowCode. Aceleran el desarrollo de forma drástica, reducen costes de inicio y facilitan enormemente el mantenimiento.</p>
+                </div>
+
+                <!-- Servicio 5: Experiencia -->
+                <div class="grid-cell service-card">
+                    <div class="service-icon icon-gray">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <h3>+15 años de Experiencia</h3>
+                    <p>Tras más de 15 años gestionando proyectos tecnológicos, clientes y equipos de desarrollo, y habiendo participado en proyectos de gran envergadura corporativa, pongo todo mi conocimiento a tu servicio para mitigar riesgos.</p>
+                </div>
+
+                <!-- Servicio 6: Cercanía y Transparencia -->
+                <div class="grid-cell service-card">
+                    <div class="service-icon icon-gray">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <h3>Cercanía & Transparencia</h3>
+                    <p>Te acompaño en todo el camino: desde resolver tus dudas más básicas hasta solucionar incidencias complejas. Siempre a tu lado. Te daré mi opinión honesta y profesional para ayudarte a tomar la mejor decisión de negocio.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CLIENTES -->
+        <section id="clientes" class="clients-section">
+            <div class="grid-cell section-title-cell red-border-left">
+                <h2>CLIENTES QUE HAN CONFIADO EN NOSOTROS</h2>
+                <p class="section-subtitle">Historias de colaboración y éxito con negocios reales.</p>
+            </div>
+
+            <div class="clients-grid">
+                <!-- Cliente 1 -->
+                <div class="grid-cell client-card">
+                    <h3>Emociones con Ciencia (MAT)</h3>
+                    <span class="client-tag red-tag">Salud & Coaching</span>
+                    <p>Desarrollo y mantenimiento de la plataforma tecnológica y aplicaciones móviles basadas en el modelo de análisis emocional MAT de Preciada Azancot. Una herramienta de transformación y autogobierno emocional.</p>
+                </div>
+
+                <!-- Cliente 2 -->
+                <div class="grid-cell client-card">
+                    <h3>Olihuerta</h3>
+                    <span class="client-tag yellow-tag">Comercio Local</span>
+                    <p>La mejor frutería y verdulería de barrio en Ascao, Madrid. Digitalizamos su propuesta con productos recién traídos de Mercamadrid directos a casa, junto a su catálogo experto de encurtidos y conservas gourmet.</p>
+                    <a href="https://www.olihuerta.com" target="_blank" rel="noopener noreferrer" class="read-more" style="margin-top:10px; display:inline-block;">Visitar olihuerta.com &rarr;</a>
+                </div>
+
+                <!-- Cliente 3 -->
+                <div class="grid-cell client-card">
+                    <h3>Asociación Cultural Dulce-Mar</h3>
+                    <span class="client-tag blue-tag">Comunidad & Cultura</span>
+                    <p>Una asociación cultural de referencia en su barrio, concebida como una familia donde las personas se sienten verdaderamente acogidas. Les facilitamos herramientas digitales para la gestión interna de sus socios.</p>
+                    <a href="https://www.dulce-mar.org" target="_blank" rel="noopener noreferrer" class="read-more" style="margin-top:10px; display:inline-block;">Visitar dulce-mar.org &rarr;</a>
+                </div>
+
+                <!-- Cliente 4 -->
+                <div class="grid-cell client-card">
+                    <h3>Espacio Sintra</h3>
+                    <span class="client-tag yellow-tag">Eventos & Ocio</span>
+                    <p>Sala de celebraciones familiares de 98 metros cuadrados en Madrid (con parque de bolas, cama elástica y área office). Creamos su landing page interactiva y su sistema propio de reservas, facturación y operativa diaria.</p>
+                    <a href="https://www.espaciosintra.es" target="_blank" rel="noopener noreferrer" class="read-more" style="margin-top:10px; display:inline-block;">Visitar espaciosintra.es &rarr;</a>
+                </div>
+
+                <!-- Cliente 5 -->
+                <div class="grid-cell client-card">
+                    <h3>Sita Celebraciones</h3>
+                    <span class="client-tag red-tag">Eventos & Regalos</span>
+                    <p>Servicios integrales para la organización y personalización de días especiales (bodas, comuniones, cumpleaños). Colaboramos en la creación de productos físicos e identidades digitales para sus eventos.</p>
+                </div>
+
+                <!-- Cliente 6 (Próximamente) -->
+                <div class="grid-cell client-card next-project-card">
+                    <div class="plus-sign">+</div>
+                    <h3>Próximamente, tu proyecto</h3>
+                    <p>¿Te gustan nuestros trabajos y nuestra forma de ver la tecnología? Escríbenos y analizamos cómo podemos colaborar para hacer realidad tu idea.</p>
+                    <a href="#contacto" class="btn btn-small btn-black">Escríbeme ahora</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PROYECTOS Y BLOG -->
+        <section id="proyectos" class="portfolio-section">
+            <div class="grid-cell section-title-cell blue-border-left">
+                <h2>MIS PROYECTOS PERSONALES & BLOG</h2>
+                <p class="section-subtitle">Sideprojects, experimentos y aprendizajes compartidos #buildinpublic.</p>
+            </div>
+
+            <div class="portfolio-grid">
+                <!-- Item 1: Abonoteatro al día -->
+                <article class="grid-cell project-card cursor-pointer" data-project="abonoteatro">
+                    <div class="card-bg-indicator yellow-bg"></div>
+                    <div class="project-info">
+                        <span class="project-meta">PROYECTO #1 &bull; BOT & APP</span>
+                        <h3>Abonoteatro al día</h3>
+                        <p>Cómo creé un bot en Python para monitorizar entradas de teatro en Madrid y terminé lanzando una app móvil en Flutterflow que alcanzó más de 2.000 descargas...</p>
+                        <span class="read-more">Ver detalles e historia &rarr;</span>
+                    </div>
+                </article>
+
+                <!-- Item 2: Cuadro Meninas -->
+                <article class="grid-cell project-card cursor-pointer" data-project="meninas">
+                    <div class="card-bg-indicator red-bg"></div>
+                    <div class="project-info">
+                        <span class="project-meta">PROYECTO #2 &bull; IMPRESIÓN 3D</span>
+                        <h3>Cuadro - Lámpara "Las Meninas"</h3>
+                        <p>Diseño físico y digital de marcos con litofanías impresas en 3D retroiluminadas con tiras LED. Un experimento estético uniendo software, hardware e impresión 3D...</p>
+                        <span class="read-more">Ver detalles e historia &rarr;</span>
+                    </div>
+                </article>
+
+                <!-- Item 3: warai -->
+                <article class="grid-cell project-card cursor-pointer" data-project="warai">
+                    <div class="card-bg-indicator blue-bg"></div>
+                    <div class="project-info">
+                        <span class="project-meta">PROYECTO #3 &bull; INTELIGENCIA ARTIFICIAL</span>
+                        <h3>warai — Hackaton Flutterflow IA</h3>
+                        <p>Una aplicación de acompañamiento emocional y de salud mental diseñada y entrenada con inteligencia artificial para guiar al usuario en momentos de crisis...</p>
+                        <span class="read-more">Ver detalles e historia &rarr;</span>
+                    </div>
+                </article>
+
+                <!-- Item 4: Expositor Friends -->
+                <article class="grid-cell project-card cursor-pointer" data-project="expositor-friends">
+                    <div class="card-bg-indicator red-bg"></div>
+                    <div class="project-info">
+                        <span class="project-meta">PROYECTO #4 &bull; PRODUCTO 3D</span>
+                        <h3>Expositor Friends</h3>
+                        <p>Modelado 3D y producción de expositores a medida inspirados en la icónica serie Friends para la colocación de tazas y elementos de coleccionista...</p>
+                        <span class="read-more">Ver detalles e historia &rarr;</span>
+                    </div>
+                </article>
+
+                <!-- Item 5: Expositor Mario Kart -->
+                <article class="grid-cell project-card cursor-pointer" data-project="expositor-mario-kart">
+                    <div class="card-bg-indicator yellow-bg"></div>
+                    <div class="project-info">
+                        <span class="project-meta">PROYECTO #5 &bull; PRODUCTO 3D</span>
+                        <h3>Expositor Mario Kart</h3>
+                        <p>Diseño y fabricación de expositores temáticos de Mario Kart impresos en 3D para organizar mandos, cartuchos y figuras coleccionables de Nintendo...</p>
+                        <span class="read-more">Ver detalles e historia &rarr;</span>
+                    </div>
+                </article>
+
+                <!-- Item 6: Blog Build in Public -->
+                <article class="grid-cell project-card cursor-pointer blog-card" data-project="build-in-public">
+                    <div class="card-bg-indicator blue-bg"></div>
+                    <div class="project-info">
+                        <span class="project-meta">BLOG &bull; #BUILDINPUBLIC</span>
+                        <h3>El Reto 2024: 12 meses, 12 proyectos</h3>
+                        <p>Mi manifiesto de desarrollo público. Compartiendo el proceso, métricas, costes y fracasos del viaje de un creador de producto digital independiente...</p>
+                        <span class="read-more">Leer manifiesto &rarr;</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CONTACTO -->
+        <section id="contacto" class="contact-section">
+            <div class="grid-cell contact-info-cell">
+                <span class="kicker">Hablemos</span>
+                <h2>¿TIENES UNA IDEA Y QUIERES LLEVARLA A CABO?</h2>
+                <p>No te preocupes por la complejidad tecnológica. Cuéntame tu caso, tus objetivos y lo que te gustaría lograr, y te propondré una solución a tu medida.</p>
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <span>Escríbeme a: <a href="mailto:info@sivisestudio.es"><strong>info@sivisestudio.es</strong></a></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-cell contact-form-cell">
+                <form id="contact-form" class="mondrian-form">
+                    <!-- Honeypot anti-spam invisible para bots -->
+                    <input type="text" id="form-honey" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="form-name">Nombre</label>
+                            <input type="text" id="form-name" name="name" required placeholder="Tu nombre">
+                        </div>
+                        <div class="form-group">
+                            <label for="form-email">Email</label>
+                            <input type="email" id="form-email" name="email" required placeholder="tuemail@ejemplo.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-message">Tu consulta o proyecto</label>
+                        <textarea id="form-message" name="message" required rows="5" placeholder="Cuéntame brevemente tu idea o qué necesitas..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-yellow submit-btn">Enviar consulta</button>
+                    <div id="form-success-msg" class="form-message success-message">¡Tu mensaje se ha enviado correctamente! Nos pondremos en contacto contigo pronto.</div>
+                    <div id="form-error-msg" class="form-message error-message">Ha ocurrido un error al enviar el formulario. Por favor, vuelve a intentarlo o escribe directamente a info@sivisestudio.es.</div>
+                </form>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="grid-cell footer-cell">
+            <div class="footer-left">
+                <p>&copy; 2026 Sivise Studio. Todos los derechos reservados.</p>
+            </div>
+            <div class="footer-center">
+                <span class="mondrian-blocks-footer">
+                    <span class="mini-block red-bg"></span>
+                    <span class="mini-block yellow-bg"></span>
+                    <span class="mini-block blue-bg"></span>
+                </span>
+            </div>
+            <div class="footer-right">
+                <p>Diseño e informática con pasión en Madrid, España.</p>
+            </div>
+        </footer>
+
+    </div> <!-- End Grid Container -->
+
+
+    <!-- DETAILS DRAWER (Sliding Panel for Projects and Blog) -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        
+        <!-- Colored Header Bar (will change color programmatically based on project) -->
+        <div class="drawer-header-bar" id="drawer-header-bar"></div>
+        
+        <div class="drawer-container">
+            <div class="drawer-header">
+                <div class="drawer-meta" id="drawer-meta">PROYECTO #1 &bull; BOT</div>
+                <h2 class="drawer-title" id="drawer-title">Abonoteatro al día</h2>
+                <button class="drawer-close" id="drawer-close" aria-label="Cerrar detalles">&times;</button>
+            </div>
+            
+            <div class="drawer-body" id="drawer-body">
+                <!-- Content injected dynamically via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="app.js"></script>
+</body>
+</html>
