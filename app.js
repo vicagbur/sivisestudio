@@ -2,6 +2,44 @@
 
 // --- Database of Projects & Blog posts (Migrado 1:1 con textos e imágenes originales) ---
 const contentData = {
+    "vadvent": {
+        title: "vAdvent — Calendario de Adviento Virtual",
+        meta: "PROYECTOS 2026 • WEB APP • PRODUCTO PROPIO",
+        color: "var(--primary-red)",
+        body: `
+            <img src="img/vadvent_hero.png" alt="vAdvent — Calendario de Adviento Virtual" style="width:100%; max-height:360px; object-fit:cover; border:3px solid #0C0D0F; margin-bottom:20px;">
+            <p><strong>vAdvent</strong> es una web app 100% gratuita para crear un calendario de adviento virtual de cartón en 30 segundos, pensada para parejas, amigos y familias que viven a distancia.</p>
+            <p>Sin cuentas, sin correos y sin contraseñas: al crear el calendario recibes dos enlaces secretos para guardar en WhatsApp (tu llave privada de creador y el enlace de regalo para la otra persona). Soporta <strong>Modo 12+12 en secreto</strong> (cada uno rellena 12 días sin ver los del otro) o <strong>Modo Regalo 24 días</strong>, con candado real en el servidor para que nadie haga trampas.</p>
+            <img src="img/vadvent_calendar.png" alt="Tablero de 24 puertas de cartón en vAdvent" style="width:100%; max-height:340px; object-fit:cover; border:3px solid #0C0D0F; margin:18px 0;">
+            <p>Puedes esconder <strong>notas de voz grabadas desde el móvil</strong>, fotos con revelado Polaroid, canciones, vídeos o vales secretos, e ir rellenando las casillas poco a poco sobre la marcha durante diciembre.</p>
+            <blockquote>"Tecnología invisible al servicio de un gesto humano: abrir una ventanita de cartón cada mañana de diciembre, estéis donde estéis."</blockquote>
+            <p><strong>Stack técnico:</strong> FastAPI (Python), PostgreSQL / Supabase, Vanilla JS SPA, CSS 3D &amp; SVG, Fly.io, bilingüe ES/EN y 100% sin cookies.</p>
+            <div class="drawer-cta-row">
+                <a href="https://vadvent.fly.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-red">Abrir vAdvent gratis &rarr;</a>
+                <a href="vadvent.html" class="btn btn-outline">Ver página dedicada</a>
+            </div>
+        `
+    },
+    "sivisecraft": {
+        title: "SiviseCraft — Taller 3D & Tienda Propia",
+        meta: "PROYECTOS 2026 • E-COMMERCE & IMPRESIÓN 3D",
+        color: "var(--primary-yellow)",
+        body: `
+            <img src="img/sivisecraft_catalogo.png" alt="Catálogo completo de SiviseCraft" style="width:100%; max-height:360px; object-fit:cover; border:3px solid #0C0D0F; margin-bottom:20px;">
+            <p><strong>SiviseCraft</strong> es nuestro taller de diseño e impresión 3D artesanal en Madrid —expositores temáticos, lámparas LED, piezas coleccionables y regalos personalizados— unido a una tienda online propia desarrollada 100% a medida a <strong>0 €/mes (sin Shopify)</strong>.</p>
+            <p>Cada modelo está diseñado desde cero cuidando encajes, tolerancias y acabados, y el e-commerce integra catálogo interactivo, cálculo de envíos por tramos, reseñas verificadas de Etsy/Wallapop/Vinted y cierre sin fricción por WhatsApp, Bizum o Stripe.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0;">
+                <img src="img/sivisecraft_dragonball.jpg" alt="Expositor Dragon Ball 3D" style="width:100%; height:200px; object-fit:cover; border:3px solid #0C0D0F;">
+                <img src="img/sivisecraft_friends.png" alt="Expositor Friends 3D" style="width:100%; height:200px; object-fit:cover; border:3px solid #0C0D0F;">
+            </div>
+            <blockquote>"Lo mejor de dos mundos: fabricación artesanal en taller 3D y software propio ultrarrápido sin cuotas mensuales."</blockquote>
+            <p><strong>Stack &amp; Taller:</strong> HTML/CSS/Vanilla JS, Cloudflare Workers, Stripe + Bizum + WhatsApp, analítica sin cookies 100% RGPD, Fusion 360 y Bambu Lab.</p>
+            <div class="drawer-cta-row">
+                <a href="https://www.sivisecraft.es/" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">Visitar sivisecraft.es &rarr;</a>
+                <a href="sivisecraft.html" class="btn btn-outline">Ver página dedicada</a>
+            </div>
+        `
+    },
     "guti-tenia-razon": {
         title: "Guti tenía razón",
         meta: "BLOG 2026 • MANIFIESTO \"HAZ\"",
@@ -102,6 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const drawer = document.getElementById("drawer");
     const drawerOverlay = document.getElementById("drawer-overlay");
     const drawerClose = document.getElementById("drawer-close");
+    const drawerMaximize = document.getElementById("drawer-maximize");
     const drawerTitle = document.getElementById("drawer-title");
     const drawerMeta = document.getElementById("drawer-meta");
     const drawerBody = document.getElementById("drawer-body");
@@ -120,155 +159,181 @@ document.addEventListener("DOMContentLoaded", () => {
     // 1. Mobile Menu Functionality
     // ==========================================
     const toggleMobileMenu = () => {
+        if (!mobileNav || !mobileMenuToggle) return;
         const isOpen = mobileNav.classList.toggle("open");
         mobileMenuToggle.classList.toggle("open");
         document.body.style.overflow = isOpen ? "hidden" : "";
     };
 
     const closeMobileMenu = () => {
+        if (!mobileNav || !mobileMenuToggle) return;
         mobileNav.classList.remove("open");
         mobileMenuToggle.classList.remove("open");
         document.body.style.overflow = "";
     };
 
-    mobileMenuToggle.addEventListener("click", toggleMobileMenu);
-    
+    if (mobileMenuToggle) {
+        mobileMenuToggle.addEventListener("click", toggleMobileMenu);
+    }
     mobileNavLinks.forEach(link => {
         link.addEventListener("click", closeMobileMenu);
     });
 
+    // ==========================================
+    // 2. Blog Category Tabs (#proyectos / #reflexiones / #aficiones)
+    // ==========================================
+    const VALID_CATEGORIES = ["proyectos", "reflexiones", "aficiones"];
+    const tabBtns = document.querySelectorAll(".blog-tab-btn");
+    const portfolioCards = document.querySelectorAll("#portfolio-grid > [data-category]");
+    let activeCategory = "todos";
+
+    const applyCategoryFilter = (category, updateUrl = false) => {
+        const normalized = VALID_CATEGORIES.includes(category) ? category : "todos";
+        activeCategory = normalized;
+
+        portfolioCards.forEach(card => {
+            const match = normalized === "todos" || card.getAttribute("data-category") === normalized;
+            card.style.display = match ? "" : "none";
+        });
+
+        tabBtns.forEach(btn => {
+            btn.classList.toggle("active", btn.getAttribute("data-filter") === normalized);
+        });
+
+        if (updateUrl) {
+            const newHash = normalized === "todos" ? "" : `#${normalized}`;
+            history.replaceState(null, null, window.location.pathname + newHash);
+        }
+    };
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            applyCategoryFilter(btn.getAttribute("data-filter"), true);
+        });
+    });
 
     // ==========================================
-    // 2. Drawer Open / Close / Hash Routing
+    // 3. Unified Side Drawer + Maximize to Fullscreen
     // ==========================================
+    const setDrawerMaximized = (isMax) => {
+        if (!drawer || !drawerMaximize) return;
+        drawer.classList.toggle("maximized", isMax);
+        drawerMaximize.innerHTML = isMax ? "&#x2921;" : "&#x2922;";
+        const label = isMax ? "Restaurar panel lateral" : "Maximizar a pantalla completa";
+        drawerMaximize.setAttribute("aria-label", label);
+        drawerMaximize.setAttribute("title", label);
+    };
+
     const openDrawer = (projectKey) => {
+        if (!drawer || !drawerOverlay) return;
         const data = contentData[projectKey];
         if (!data) return;
 
-        // Populate drawer content
         drawerTitle.textContent = data.title;
         drawerMeta.innerHTML = data.meta;
         drawerHeaderBar.style.backgroundColor = data.color;
         drawerBody.innerHTML = data.body;
+        drawer.scrollTop = 0;
 
-        // Open drawer with transitions
         drawerOverlay.classList.add("active");
         drawer.classList.add("active");
-        document.body.style.overflow = "hidden"; // Prevent background scroll
+        document.body.style.overflow = "hidden";
 
-        // Update URL hash without causing a page jump
         if (window.location.hash !== `#proyecto-${projectKey}`) {
             history.pushState(null, null, `#proyecto-${projectKey}`);
         }
     };
 
     const closeDrawer = () => {
+        if (!drawer || !drawerOverlay) return;
         drawerOverlay.classList.remove("active");
         drawer.classList.remove("active");
-        
-        // Restore body overflow if mobile nav isn't open
-        if (!mobileNav.classList.contains("open")) {
+        setDrawerMaximized(false);
+
+        if (!mobileNav || !mobileNav.classList.contains("open")) {
             document.body.style.overflow = "";
         }
 
-        // Reset hash back to portfolio section to preserve position
-        history.pushState(null, null, "#proyectos");
+        const returnHash = activeCategory !== "todos" ? `#${activeCategory}` : "";
+        history.pushState(null, null, window.location.pathname + returnHash);
     };
 
-    // Card click events
-    document.querySelectorAll("[data-project]").forEach(card => {
-        card.addEventListener("click", () => {
-            const projectKey = card.getAttribute("data-project");
-            openDrawer(projectKey);
+    if (drawer) {
+        document.querySelectorAll("[data-project]").forEach(card => {
+            card.addEventListener("click", () => {
+                openDrawer(card.getAttribute("data-project"));
+            });
         });
-    });
 
-    drawerClose.addEventListener("click", closeDrawer);
-    drawerOverlay.addEventListener("click", closeDrawer);
+        drawerClose?.addEventListener("click", closeDrawer);
+        drawerOverlay?.addEventListener("click", closeDrawer);
+        drawerMaximize?.addEventListener("click", () => {
+            setDrawerMaximized(!drawer.classList.contains("maximized"));
+        });
 
-    // Escape key listener to close drawer
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && drawer.classList.contains("active")) {
-            closeDrawer();
-        }
-    });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && drawer.classList.contains("active")) {
+                closeDrawer();
+            }
+        });
+    }
 
-    // Hash change routing logic
+    // Hash routing for blog.html (#proyectos, #reflexiones, #aficiones, #proyecto-<key>)
     const handleHashChange = () => {
-        const hash = window.location.hash;
-        if (hash.startsWith("#proyecto-")) {
-            const projectKey = hash.replace("#proyecto-", "");
+        const hash = (window.location.hash || "").replace("#", "").toLowerCase();
+        if (hash.startsWith("proyecto-")) {
+            const projectKey = hash.replace("proyecto-", "");
             openDrawer(projectKey);
-        } else if (hash === "#proyectos" && drawer.classList.contains("active")) {
-            closeDrawer();
+        } else if (VALID_CATEGORIES.includes(hash)) {
+            if (drawer && drawer.classList.contains("active")) {
+                drawerOverlay?.classList.remove("active");
+                drawer.classList.remove("active");
+                setDrawerMaximized(false);
+                document.body.style.overflow = "";
+            }
+            if (tabBtns.length) applyCategoryFilter(hash, false);
+        } else if (tabBtns.length) {
+            if (drawer && drawer.classList.contains("active")) {
+                drawerOverlay?.classList.remove("active");
+                drawer.classList.remove("active");
+                setDrawerMaximized(false);
+                document.body.style.overflow = "";
+            }
+            applyCategoryFilter("todos", false);
         }
     };
 
     window.addEventListener("hashchange", handleHashChange);
-    // Trigger on initial page load if direct link is used
     handleHashChange();
 
-
     // ==========================================
-    // 2.5 Blog Category Filter Buttons (Proyectos / Reflexiones / Aficiones)
+    // 4. Scroll Spy (Only on index.html)
     // ==========================================
-    const catBtns = document.querySelectorAll(".blog-cat-btn");
-    const portfolioCards = document.querySelectorAll("#portfolio-grid > [data-category]");
-    const filterBar = document.getElementById("portfolio-filter-bar");
-    const filterLabel = document.getElementById("portfolio-filter-label");
-    const resetFilterBtn = document.getElementById("btn-reset-filter");
+    if (document.getElementById("inicio")) {
+        const scrollSpy = () => {
+            let currentSectionId = "inicio";
+            const scrollPosition = window.scrollY + 160;
 
-    const applyCategoryFilter = (category) => {
-        portfolioCards.forEach(card => {
-            const match = !category || card.getAttribute("data-category") === category;
-            card.style.display = match ? "" : "none";
-        });
-        if (filterBar && filterLabel) {
-            if (category) {
-                filterLabel.textContent = `Mostrando categoría: ${category.toUpperCase()}`;
-                filterBar.style.display = "flex";
-            } else {
-                filterBar.style.display = "none";
-            }
-        }
-    };
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    currentSectionId = section.getAttribute("id");
+                }
+            });
 
-    catBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-            const cat = btn.getAttribute("data-filter");
-            applyCategoryFilter(cat);
-            document.getElementById("portfolio-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-    });
+            navItems.forEach(item => {
+                item.classList.remove("active");
+                const href = item.getAttribute("href");
+                if (href === `#${currentSectionId}`) {
+                    item.classList.add("active");
+                }
+            });
+        };
 
-    resetFilterBtn?.addEventListener("click", () => applyCategoryFilter(null));
-
-    // ==========================================
-    // 3. Scroll Spy (Active Navigation Links)
-    // ==========================================
-    const scrollSpy = () => {
-        let currentSectionId = "inicio";
-        const scrollPosition = window.scrollY + 160; // Offset for fixed navbar
-
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.offsetHeight;
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                currentSectionId = section.getAttribute("id");
-            }
-        });
-
-        navItems.forEach(item => {
-            item.classList.remove("active");
-            const href = item.getAttribute("href");
-            if (href === `#${currentSectionId}`) {
-                item.classList.add("active");
-            }
-        });
-    };
-
-    window.addEventListener("scroll", scrollSpy);
-    scrollSpy(); // Initial call
+        window.addEventListener("scroll", scrollSpy);
+        scrollSpy();
+    }
 
 
     // ==========================================

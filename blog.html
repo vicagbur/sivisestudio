@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog &amp; Proyectos Personales — Sivise Studio</title>
+    <meta name="description" content="Proyectos personales, reflexiones y aficiones de Víctor Aguado en Sivise Studio (#buildinpublic): vAdvent, SiviseCraft, impresión 3D, bots e IA.">
+    <link rel="canonical" href="https://www.sivisestudio.es/blog.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.sivisestudio.es/blog.html">
+    <meta property="og:title" content="Blog &amp; Proyectos Personales — Sivise Studio">
+    <meta property="og:description" content="Sideprojects, aficiones, aprendizajes compartidos y mucho más. Porque no todo es trabajo. #buildinpublic">
+    <meta property="og:image" content="https://www.sivisestudio.es/img/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mondrian-container">
+
+        <!-- Navigation Row -->
+        <header id="main-header" class="grid-cell nav-cell">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="img/logo.png" alt="Sivise Studio" class="logo-image">
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html#que-hacemos">Qué hacemos</a>
+                <a href="index.html#clientes">Clientes</a>
+                <a href="blog.html" class="active">Blog &amp; Proyectos</a>
+                <a href="index.html#contacto" class="nav-cta">Contacto</a>
+            </nav>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </header>
+
+        <!-- Mobile Navigation Overlay -->
+        <div class="mobile-nav" id="mobile-nav">
+            <a href="index.html#que-hacemos" class="mobile-nav-link">Qué hacemos</a>
+            <a href="index.html#clientes" class="mobile-nav-link">Clientes</a>
+            <a href="blog.html" class="mobile-nav-link">Blog &amp; Proyectos</a>
+            <a href="index.html#contacto" class="mobile-nav-link mobile-nav-cta">Contacto</a>
+        </div>
+
+        <!-- Breadcrumb -->
+        <div class="case-breadcrumb">
+            <a href="index.html">&larr; Volver a Sivise Studio</a>
+            <span class="client-tag blue-tag" style="margin:0;">#BUILDINPUBLIC &bull; BLOG &amp; PROYECTOS</span>
+        </div>
+
+        <!-- Blog Header + Category Filter Tabs -->
+        <section class="portfolio-section">
+            <div class="grid-cell section-title-cell blue-border-left">
+                <h1 style="font-size:3.8rem; margin-bottom:12px;">BLOG &amp; PROYECTOS PERSONALES</h1>
+                <p class="section-subtitle">Sideprojects, aficiones, aprendizajes compartidos y mucho más. Porque no todo es trabajo. #buildinpublic</p>
+            </div>
+
+            <!-- Interactive Category Tabs synced with #proyectos / #reflexiones / #aficiones -->
+            <div class="blog-tabs-row" role="tablist" aria-label="Categorías del blog">
+                <button type="button" class="blog-tab-btn active" data-filter="todos" role="tab">Todos (9)</button>
+                <button type="button" class="blog-tab-btn tab-red" data-filter="proyectos" role="tab">Proyectos (4)</button>
+                <button type="button" class="blog-tab-btn tab-blue" data-filter="reflexiones" role="tab">Reflexiones (2)</button>
+                <button type="button" class="blog-tab-btn tab-yellow" data-filter="aficiones" role="tab">Aficiones (3)</button>
+            </div>
+
+            <!-- Unified Grid: ALL 9 items open in the sliding side drawer (with Maximize to fullscreen button) -->
+            <div class="portfolio-grid" id="portfolio-grid">
+                <!-- PROYECTOS -->
+                <article class="grid-cell project-card cursor-pointer" data-project="vadvent" data-category="proyectos">
+                    <div class="card-bg-indicator red-bg"></div>
+                    <div class="project-info">
+                        <span class="flagship-badge">Proyecto Destacado 2026</span>
+                        <span class="project-meta">PROYECTOS &bull; WEB APP</span>
+                        <h3>vAdvent — Calendario de Adviento Virtual</h3>
+                        <p>Web 100% gratuita para crear un calendario de adviento virtual de cartón en 30 segundos, sin registro, con notas de voz y fotos Polaroid...</p>
+                        <span class="read-more">Abrir ficha completa &rarr;</span>
+                    </div>
+                </article>
+
+                <article class="grid-cell project-card cursor-pointer" data-project="sivisecraft" data-category="proyectos">
+                    <div class="card-bg-indicator yellow-bg"></div>
+                    <div class="project-info">
+                        <span class="flagship-badge">Proyecto Destacado 2026</span>
+                        <span class="project-meta">PROYECTOS &bull; E-COMMERCE &amp; 3D</span>
+                        <h3>SiviseCraft — Taller 3D &amp; Tienda Propia</h3>
+                        <p>Marca propia de expositores, lámparas LED y piezas impresas en 3D en Madrid, con e-commerce propio a 0 €/mes sin cuotas de Shopify...</p>
+                        <span class="read-more">Abrir ficha completa &rarr;</span>
+                    </div>
+                </article>
+
+                <article class="grid-cell project-card cursor-pointer" data-project="abonoteatro" data-category="proyectos">
+                    <div class="card-bg-indicator yellow-bg"></div>
+                    <div class="project-info">
+                        <span class="project-meta">PROYECTOS &bull; BOT &amp; APP</span>
+                        <h3>Abonoteatro al día</h3>
+                        <p>Cómo creé un bot en Python para monitorizar entradas de teatro en Madrid y terminé lanzando una app móvil en Flutterflow con más de 2.000 descargas...</p>
+                        <span class="read-more">Leer historia completa &rarr;</span>
+                    </div>
+                </article>
+
+                <article class="grid-cell project-card cursor-pointer" data-project="warai" data-category="proyectos">
+                    <div class="card-bg-indicator blue-bg"></div>
+                    <div class="project-info">
+                        <span class="project-meta">PROYECTOS &bull; INTELIGENCIA ARTIFICIAL</span>
+                        <h3>warai — Hackaton Flutterflow IA</h3>
+                        <p>Una aplicación de acompañamiento emocional y de salud mental diseñada y entrenada con inteligencia artificial para guiar al usuario en momentos de crisis...</p>
+                        <span class="read-more">Leer historia completa &rarr;</span>
+                    </div>
+                </article>
+
+                <!-- REFLEXIONES -->
+                <article class="grid-cell project-card cursor-pointer blog-card" data-project="guti-tenia-razon" data-category="reflexiones">
+                    <div class="card-bg-indicator red-bg"></div>
+                    <div class="project-info">
+                        <span class="project-meta">REFLEXIONES 2026 &bull; MANIFIESTO "HAZ"</span>
+                        <h3>Guti tenía razón</h3>
+                        <p>José María Gutiérrez Hernández, aka Guti, siempre tuvo razón. El mejor consejo que me podían haber dado siempre estuvo detrás de este grandísimo jugador: "HAZ"...</p>
+                        <span class="read-more">Leer artículo completo &rarr;</span>
+                    </div>
+                </article>
+
+                <article class="grid-cell project-card cursor-pointer blog-card" data-project="build-in-public" data-category="reflexiones">
+                    <div class="card-bg-indicator blue-bg"></div>
+                    <div class="project-info">
+                        <span class="project-meta">REFLEXIONES &bull; #BUILDINPUBLIC</span>
+                        <h3>El Reto 2024: 12 meses, 12 proyectos</h3>
+                        <p>Mi manifiesto de desarrollo público. Compartiendo el proceso, métricas, costes y fracasos del viaje de un creador de producto digital independiente...</p>
+                        <span class="read-more">Leer manifiesto &rarr;</span>
+                    </div>
+                </article>
+
+                <!-- AFICIONES -->
+                <article class="grid-cell project-card cursor-pointer" data-project="meninas" data-category="aficiones">
+                    <div class="card-bg-indicator red-bg"></div>
+                    <div class="project-info">
+                        <span class="project-meta">AFICIONES &bull; IMPRESIÓN 3D</span>
+                        <h3>Cuadro - Lámpara "Las Meninas"</h3>
+                        <p>Diseño físico y digital de marcos con litofanías impresas en 3D retroiluminadas con tiras LED. Un experimento estético uniendo software, hardware e impresión 3D...</p>
+                        <span class="read-more">Leer historia completa &rarr;</span>
+                    </div>
+                </article>
+
+                <article class="grid-cell project-card cursor-pointer" data-project="expositor-friends" data-category="aficiones">
+                    <div class="card-bg-indicator red-bg"></div>
+                    <div class="project-info">
+                        <span class="project-meta">AFICIONES &bull; DISEÑO 3D</span>
+                        <h3>Expositor Friends</h3>
+                        <p>Modelado 3D y producción de expositores a medida inspirados en la icónica serie Friends para la colocación de tazas y elementos de coleccionista...</p>
+                        <span class="read-more">Leer historia completa &rarr;</span>
+                    </div>
+                </article>
+
+                <article class="grid-cell project-card cursor-pointer" data-project="expositor-mario-kart" data-category="aficiones">
+                    <div class="card-bg-indicator yellow-bg"></div>
+                    <div class="project-info">
+                        <span class="project-meta">AFICIONES &bull; DISEÑO 3D</span>
+                        <h3>Expositor Mario Kart</h3>
+                        <p>Diseño y fabricación de expositores temáticos de Mario Kart impresos en 3D para organizar mandos, cartuchos y figuras coleccionables de Nintendo...</p>
+                        <span class="read-more">Leer historia completa &rarr;</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- FOOTER (1:1 con Framer) -->
+        <footer class="grid-cell footer-cell">
+            <div class="footer-left">
+                <p>&copy; 2026 Sivise Studio. Todos los derechos reservados.</p>
+            </div>
+            <div class="footer-center">
+                <span class="mondrian-blocks-footer">
+                    <span class="mini-block red-bg"></span>
+                    <span class="mini-block yellow-bg"></span>
+                    <span class="mini-block white-bg"></span>
+                    <span class="mini-block blue-bg"></span>
+                </span>
+            </div>
+            <div class="footer-right">
+                <p class="footer-signature">
+                    <strong style="color:var(--primary-red);">Ideado,</strong>
+                    <strong style="color:#d49d00;">diseñado</strong>
+                    y <strong style="color:var(--primary-blue);">desarrollado</strong>
+                    <strong>con pasión desde Madrid</strong><strong style="color:var(--primary-red);">.</strong>
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- DETAILS DRAWER (Sliding Panel with Fullscreen Maximize Button) -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <div class="drawer-header-bar" id="drawer-header-bar"></div>
+        <div class="drawer-container">
+            <div class="drawer-header">
+                <div class="drawer-meta" id="drawer-meta">PROYECTO</div>
+                <h2 class="drawer-title" id="drawer-title">Título</h2>
+                <div class="drawer-actions">
+                    <button type="button" class="drawer-icon-btn" id="drawer-maximize" aria-label="Maximizar a pantalla completa" title="Maximizar a pantalla completa">&#x2922;</button>
+                    <button type="button" class="drawer-icon-btn drawer-close-btn" id="drawer-close" aria-label="Cerrar detalles" title="Cerrar">&times;</button>
+                </div>
+            </div>
+            <div class="drawer-body" id="drawer-body"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
