@@ -195,16 +195,42 @@
             </div>
         </section>
 
-        <!-- SECCIÓN: PROYECTOS Y BLOG -->
+        <!-- SECCIÓN: BLOG Y PROYECTOS PERSONALES -->
         <section id="proyectos" class="portfolio-section">
             <div class="grid-cell section-title-cell blue-border-left">
-                <h2>MIS PROYECTOS PERSONALES & BLOG</h2>
-                <p class="section-subtitle">Sideprojects, experimentos y aprendizajes compartidos #buildinpublic.</p>
+                <h2>BLOG &amp; PROYECTOS PERSONALES</h2>
+                <p class="section-subtitle">Sideprojects, aficiones, aprendizajes compartidos y mucho más. Porque no todo es trabajo. #buildinpublic</p>
             </div>
 
-            <div class="portfolio-grid">
+            <!-- 4-Column Mondrian Category Row (1:1 con Framer) -->
+            <div class="blog-categories-row">
+                <div class="grid-cell blog-cat-card">
+                    <h3>PROYECTOS</h3>
+                    <p>Te contaré todos los proyectos que estoy haciendo, tanto de clientes como de sideprojects.</p>
+                    <button type="button" class="btn btn-red blog-cat-btn" data-filter="proyectos">PROYECTOS</button>
+                </div>
+                <div class="grid-cell blog-cat-card">
+                    <h3>REFLEXIONES</h3>
+                    <p>Yo fui de esos que tenían un blog en Blogger. Más años que un bosque. Y ahora aquí también voy a escribir un poco de todo.</p>
+                    <button type="button" class="btn btn-blue blog-cat-btn" data-filter="reflexiones">REFLEXIONES</button>
+                </div>
+                <div class="grid-cell blog-cat-card">
+                    <h3>AFICIONES</h3>
+                    <p>Lo mejor que he hecho en esta etapa es reservar tiempo para hacer cosas que me hacen feliz. No todo es trabajo y obligaciones.</p>
+                    <button type="button" class="btn btn-yellow blog-cat-btn" data-filter="aficiones">AFICIONES</button>
+                </div>
+                <div class="grid-cell blog-cat-blue-block blue-bg" aria-hidden="true"></div>
+            </div>
+
+            <!-- Active Filter Bar -->
+            <div id="portfolio-filter-bar" class="grid-cell portfolio-filter-bar" style="display:none;">
+                <span id="portfolio-filter-label">Mostrando: Todos</span>
+                <button type="button" class="btn btn-small btn-outline" id="btn-reset-filter">Ver todo &times;</button>
+            </div>
+
+            <div class="portfolio-grid" id="portfolio-grid">
                 <!-- Proyecto Destacado 1: vAdvent (Página propia) -->
-                <a href="vadvent.html" class="grid-cell project-card project-card-link">
+                <a href="vadvent.html" class="grid-cell project-card project-card-link" data-category="proyectos">
                     <div class="card-bg-indicator red-bg"></div>
                     <div class="project-info">
                         <span class="flagship-badge">Proyecto Destacado 2026</span>
@@ -216,7 +242,7 @@
                 </a>
 
                 <!-- Proyecto Destacado 2: SiviseCraft (Página propia) -->
-                <a href="sivisecraft.html" class="grid-cell project-card project-card-link">
+                <a href="sivisecraft.html" class="grid-cell project-card project-card-link" data-category="proyectos">
                     <div class="card-bg-indicator yellow-bg"></div>
                     <div class="project-info">
                         <span class="flagship-badge">Proyecto Destacado 2026</span>
@@ -228,10 +254,10 @@
                 </a>
 
                 <!-- Item 0: Guti tenía razón (Blog 2026) -->
-                <article class="grid-cell project-card cursor-pointer blog-card" data-project="guti-tenia-razon">
+                <article class="grid-cell project-card cursor-pointer blog-card" data-project="guti-tenia-razon" data-category="reflexiones">
                     <div class="card-bg-indicator red-bg"></div>
                     <div class="project-info">
-                        <span class="project-meta">BLOG 2026 &bull; MANIFIESTO "HAZ"</span>
+                        <span class="project-meta">REFLEXIONES 2026 &bull; MANIFIESTO "HAZ"</span>
                         <h3>Guti tenía razón</h3>
                         <p>José María Gutiérrez Hernández, aka Guti, siempre tuvo razón. El mejor consejo que me podían haber dado siempre estuvo detrás de este grandísimo jugador: "HAZ"...</p>
                         <span class="read-more">Leer artículo completo &rarr;</span>
@@ -239,10 +265,10 @@
                 </article>
 
                 <!-- Item 1: Abonoteatro al día -->
-                <article class="grid-cell project-card cursor-pointer" data-project="abonoteatro">
+                <article class="grid-cell project-card cursor-pointer" data-project="abonoteatro" data-category="proyectos">
                     <div class="card-bg-indicator yellow-bg"></div>
                     <div class="project-info">
-                        <span class="project-meta">PROYECTO #1 &bull; BOT & APP</span>
+                        <span class="project-meta">PROYECTO #1 &bull; BOT &amp; APP</span>
                         <h3>Abonoteatro al día</h3>
                         <p>Cómo creé un bot en Python para monitorizar entradas de teatro en Madrid y terminé lanzando una app móvil en Flutterflow que alcanzó más de 2.000 descargas...</p>
                         <span class="read-more">Ver detalles e historia &rarr;</span>
@@ -250,10 +276,10 @@
                 </article>
 
                 <!-- Item 2: Cuadro Meninas -->
-                <article class="grid-cell project-card cursor-pointer" data-project="meninas">
+                <article class="grid-cell project-card cursor-pointer" data-project="meninas" data-category="aficiones">
                     <div class="card-bg-indicator red-bg"></div>
                     <div class="project-info">
-                        <span class="project-meta">PROYECTO #2 &bull; IMPRESIÓN 3D</span>
+                        <span class="project-meta">AFICIONES &bull; IMPRESIÓN 3D</span>
                         <h3>Cuadro - Lámpara "Las Meninas"</h3>
                         <p>Diseño físico y digital de marcos con litofanías impresas en 3D retroiluminadas con tiras LED. Un experimento estético uniendo software, hardware e impresión 3D...</p>
                         <span class="read-more">Ver detalles e historia &rarr;</span>
@@ -261,7 +287,7 @@
                 </article>
 
                 <!-- Item 3: warai -->
-                <article class="grid-cell project-card cursor-pointer" data-project="warai">
+                <article class="grid-cell project-card cursor-pointer" data-project="warai" data-category="proyectos">
                     <div class="card-bg-indicator blue-bg"></div>
                     <div class="project-info">
                         <span class="project-meta">PROYECTO #3 &bull; INTELIGENCIA ARTIFICIAL</span>
@@ -272,10 +298,10 @@
                 </article>
 
                 <!-- Item 4: Expositor Friends -->
-                <article class="grid-cell project-card cursor-pointer" data-project="expositor-friends">
+                <article class="grid-cell project-card cursor-pointer" data-project="expositor-friends" data-category="aficiones">
                     <div class="card-bg-indicator red-bg"></div>
                     <div class="project-info">
-                        <span class="project-meta">PROYECTO #4 &bull; PRODUCTO 3D</span>
+                        <span class="project-meta">AFICIONES &bull; PRODUCTO 3D</span>
                         <h3>Expositor Friends</h3>
                         <p>Modelado 3D y producción de expositores a medida inspirados en la icónica serie Friends para la colocación de tazas y elementos de coleccionista...</p>
                         <span class="read-more">Ver detalles e historia &rarr;</span>
@@ -283,10 +309,10 @@
                 </article>
 
                 <!-- Item 5: Expositor Mario Kart -->
-                <article class="grid-cell project-card cursor-pointer" data-project="expositor-mario-kart">
+                <article class="grid-cell project-card cursor-pointer" data-project="expositor-mario-kart" data-category="aficiones">
                     <div class="card-bg-indicator yellow-bg"></div>
                     <div class="project-info">
-                        <span class="project-meta">PROYECTO #5 &bull; PRODUCTO 3D</span>
+                        <span class="project-meta">AFICIONES &bull; PRODUCTO 3D</span>
                         <h3>Expositor Mario Kart</h3>
                         <p>Diseño y fabricación de expositores temáticos de Mario Kart impresos en 3D para organizar mandos, cartuchos y figuras coleccionables de Nintendo...</p>
                         <span class="read-more">Ver detalles e historia &rarr;</span>
@@ -294,10 +320,10 @@
                 </article>
 
                 <!-- Item 6: Blog Build in Public -->
-                <article class="grid-cell project-card cursor-pointer blog-card" data-project="build-in-public">
+                <article class="grid-cell project-card cursor-pointer blog-card" data-project="build-in-public" data-category="reflexiones">
                     <div class="card-bg-indicator blue-bg"></div>
                     <div class="project-info">
-                        <span class="project-meta">BLOG &bull; #BUILDINPUBLIC</span>
+                        <span class="project-meta">REFLEXIONES &bull; #BUILDINPUBLIC</span>
                         <h3>El Reto 2024: 12 meses, 12 proyectos</h3>
                         <p>Mi manifiesto de desarrollo público. Compartiendo el proceso, métricas, costes y fracasos del viaje de un creador de producto digital independiente...</p>
                         <span class="read-more">Leer manifiesto &rarr;</span>
@@ -354,11 +380,17 @@
                 <span class="mondrian-blocks-footer">
                     <span class="mini-block red-bg"></span>
                     <span class="mini-block yellow-bg"></span>
+                    <span class="mini-block white-bg"></span>
                     <span class="mini-block blue-bg"></span>
                 </span>
             </div>
             <div class="footer-right">
-                <p>Diseño e informática con pasión en Madrid, España.</p>
+                <p class="footer-signature">
+                    <strong style="color:var(--primary-red);">Ideado,</strong>
+                    <strong style="color:#d49d00;">diseñado</strong>
+                    y <strong style="color:var(--primary-blue);">desarrollado</strong>
+                    <strong>con pasión desde Madrid</strong><strong style="color:var(--primary-red);">.</strong>
+                </p>
             </div>
         </footer>
 

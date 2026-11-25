@@ -210,6 +210,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ==========================================
+    // 2.5 Blog Category Filter Buttons (Proyectos / Reflexiones / Aficiones)
+    // ==========================================
+    const catBtns = document.querySelectorAll(".blog-cat-btn");
+    const portfolioCards = document.querySelectorAll("#portfolio-grid > [data-category]");
+    const filterBar = document.getElementById("portfolio-filter-bar");
+    const filterLabel = document.getElementById("portfolio-filter-label");
+    const resetFilterBtn = document.getElementById("btn-reset-filter");
+
+    const applyCategoryFilter = (category) => {
+        portfolioCards.forEach(card => {
+            const match = !category || card.getAttribute("data-category") === category;
+            card.style.display = match ? "" : "none";
+        });
+        if (filterBar && filterLabel) {
+            if (category) {
+                filterLabel.textContent = `Mostrando categoría: ${category.toUpperCase()}`;
+                filterBar.style.display = "flex";
+            } else {
+                filterBar.style.display = "none";
+            }
+        }
+    };
+
+    catBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const cat = btn.getAttribute("data-filter");
+            applyCategoryFilter(cat);
+            document.getElementById("portfolio-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+    });
+
+    resetFilterBtn?.addEventListener("click", () => applyCategoryFilter(null));
+
+    // ==========================================
     // 3. Scroll Spy (Active Navigation Links)
     // ==========================================
     const scrollSpy = () => {
