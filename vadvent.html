@@ -68,9 +68,7 @@
             </div>
             <div class="grid-cell hero-graphic-1 red-bg"></div>
             <div class="grid-cell hero-graphic-2 blue-bg"></div>
-            <div class="grid-cell hero-graphic-3 yellow-bg">
-                <div class="bebas-watermark">VADVENT</div>
-            </div>
+            <div class="grid-cell hero-graphic-3 yellow-bg"></div>
         </section>
 
         <!-- Metrics Strip -->
@@ -172,21 +170,40 @@
         <!-- Footer -->
         <footer class="grid-cell footer-cell">
             <div class="footer-left">
-                <p>&copy; 2026 Sivise Studio. Todos los derechos reservados.</p>
+                <p>&copy; 2026 Sivise Studio. Todos los derechos reservados. &middot; <a href="#aviso-legal" onclick="event.preventDefault(); document.getElementById('legal-dialog').showModal();" style="color:inherit; text-decoration:underline; font-weight:600;">Aviso Legal y Privacidad</a></p>
             </div>
             <div class="footer-center">
                 <span class="mondrian-blocks-footer">
                     <span class="mini-block red-bg"></span>
                     <span class="mini-block yellow-bg"></span>
+                    <span class="mini-block white-bg"></span>
                     <span class="mini-block blue-bg"></span>
                 </span>
             </div>
             <div class="footer-right">
-                <p>Diseño e informática con pasión en Madrid, España.</p>
+                <p class="footer-signature">
+                    <strong style="color:var(--primary-red);">Ideado,</strong>
+                    <strong style="color:#d49d00;">diseñado</strong>
+                    y <strong style="color:var(--primary-blue);">desarrollado</strong>
+                    <strong>con pasión desde Madrid</strong><strong style="color:var(--primary-red);">.</strong>
+                </p>
             </div>
         </footer>
 
     </div>
+
+    <!-- MODAL NATIVO AVISO LEGAL Y PRIVACIDAD (LSSI-CE / RGPD) -->
+    <dialog id="legal-dialog" style="max-width:600px; width:92%; border:3px solid #111; padding:24px; background:#fff; color:#111; font-family:inherit; margin:auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #111; padding-bottom:10px; margin-bottom:14px;">
+            <h2 style="margin:0; font-size:1.15rem; text-transform:uppercase;">Aviso Legal y Privacidad</h2>
+            <button type="button" onclick="document.getElementById('legal-dialog').close()" aria-label="Cerrar" style="background:#111; color:#fff; border:none; padding:4px 10px; cursor:pointer; font-weight:700;">&times;</button>
+        </div>
+        <div style="font-size:0.86rem; line-height:1.55; max-height:65vh; overflow-y:auto;">
+            <p><strong>1. Titularidad (LSSI-CE):</strong> Este sitio web (<code>www.sivisestudio.es</code>) es propiedad de <strong>Víctor Aguado</strong> (Sivise Studio), con domicilio en Madrid, España. Contacto: <a href="mailto:info@sivisestudio.es">info@sivisestudio.es</a>.</p>
+            <p style="margin-top:10px;"><strong>2. Protección de Datos (RGPD / LOPDGDD):</strong> Los datos enviados a través del formulario de contacto (nombre, email y mensaje) se tratan únicamente para atender tu solicitud bajo tu consentimiento (Art. 6.1.a RGPD) y se conservan solo durante el tiempo necesario para gestionar la consulta. No se ceden a terceros salvo obligación legal. Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición y portabilidad escribiendo a <a href="mailto:info@sivisestudio.es">info@sivisestudio.es</a>, o reclamar ante la AEPD (<code>www.aepd.es</code>).</p>
+            <p style="margin-top:10px;"><strong>3. Política de Cookies:</strong> Esta web utiliza medición técnica agregada <strong>100% libre de cookies</strong> y sin seguimiento entre sitios ni perfiles publicitarios, por lo que no instala cookies de terceros en tu navegador.</p>
+        </div>
+    </dialog>
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
