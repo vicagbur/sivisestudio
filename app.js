@@ -377,6 +377,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (resp.ok && (data.success === "true" || data.success === true)) {
                     successMsg.style.display = "block";
                     contactForm.reset();
+                    trackSiviseEvent("contact_submit", "formsubmit");
                 } else {
                     errorMsg.style.display = "block";
                 }
@@ -388,4 +389,64 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+
+    // ==========================================
+    // 5. Holding Analytics sin cookies (0 €/mes · 100% RGPD)
+    // ==========================================
+    const HOLDING_TELEMETRY_API = "https://www.sivisecraft.es";
+    function trackSiviseEvent(eventName, eventTarget = "") {
+        try {
+            const payload = JSON.stringify({
+                project: "sivisestudio",
+                event_name: eventName,
+                event_target: String(eventTarget || "").slice(0, 120)
+            });
+            fetch(`${HOLDING_TELEMETRY_API}/api/events`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: payload,
+                keepalive: true
+            }).catch(() => {});
+        } catch (_e) {}
+    }
+
+    // Track project/blog drawer opens
+    document.querySelectorAll("[data-project]").forEach(card => {
+        card.addEventListener("click", () => {
+            trackSiviseEvent("open_project", card.getAttribute("data-project") || "");
+        });
+    });
+
+    (function initSiviseTelemetry() {
+        try {
+            const sid = (window.crypto && crypto.randomUUID)
+                ? crypto.randomUUID()
+                : (Math.random().toString(36).slice(2) + Date.now().toString(36));
+            const startTs = Date.now();
+            const sendPing = (isUnload = false) => {
+                const durationSec = Math.min(3600, Math.max(1, Math.round((Date.now() - startTs) / 1000)));
+                const payload = JSON.stringify({
+                    project: "sivisestudio",
+                    session_id: sid,
+                    path: window.location.pathname || "/",
+                    referrer: document.referrer || "",
+                    duration_sec: durationSec
+                });
+                if (isUnload && navigator.sendBeacon) {
+                    navigator.sendBeacon(`${HOLDING_TELEMETRY_API}/api/telemetry`, new Blob([payload], { type: "application/json" }));
+                } else {
+                    fetch(`${HOLDING_TELEMETRY_API}/api/telemetry`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: payload,
+                        keepalive: true
+                    }).catch(() => {});
+                }
+            };
+            sendPing(false);
+            document.addEventListener("visibilitychange", () => {
+                if (document.visibilityState === "hidden") sendPing(true);
+            });
+        } catch (_e) {}
+    })();
 });
