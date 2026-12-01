@@ -150,7 +150,17 @@
     }
 
     function barsHTML(obj) {
-      const entries = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      let entries = [];
+      if (Array.isArray(obj)) {
+        entries = obj.map(item => {
+          const label = item.product || item.name || item.path || item.page || item.target || item.referrer || item.label || 'Otro';
+          const val = Number(item.count ?? item.views ?? item.c ?? item.total ?? 0);
+          return [label, val];
+        });
+      } else if (obj && typeof obj === 'object') {
+        entries = Object.entries(obj).map(([k, v]) => [k, Number(v || 0)]);
+      }
+      entries = entries.filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10);
       if (!entries.length) return '<p style="color:var(--muted); font-size:0.86rem;">Sin datos registrados todavía.</p>';
       const max = Math.max(...entries.map(e => e[1]), 1);
       return entries.map(([label, val]) => `
@@ -276,9 +286,13 @@
       let extraBlock = '';
       if (id === 'vadvent') {
         const k = d.kpis || {};
-        const items = (d.recent_items || []).slice(0, 8).map(c =>
-          `<tr><td><strong>${c.title || c.slug}</strong></td><td>${c.person_a_name} &amp; ${c.person_b_name}</td><td>${c.mode}</td><td><strong>${c.ready_count}</strong></td><td>${c.opened_count}</td></tr>`
-        ).join('');
+        const modeMap = { '12x12': 'Compartido 12+12', '24gift': 'Regalo 24 días' };
+        const themeMap = { romantic: 'Burdeos', cozy: 'Kraft', minimal: 'Minimal' };
+        const items = (d.recent_items || []).slice(0, 10).map((c, idx) => {
+          const dt = (c.created_at || '').slice(0, 10) || '—';
+          const label = c.title || `Calendario #${(k.total_primary || 0) - idx}`;
+          return `<tr><td><strong>${label}</strong></td><td>${dt}</td><td>${modeMap[c.mode] || c.mode || '—'}</td><td>${themeMap[c.theme] || c.theme || '—'}</td><td><strong>${c.ready_count ?? 0}</strong></td><td>${c.opened_count ?? 0}</td></tr>`;
+        }).join('');
         const fbs = (d.feedback_reports || []).map(r =>
           `<div style="padding:10px 12px; background:var(--soft); border-left:4px solid var(--blue); margin-bottom:8px;"><strong>${r.category}:</strong> «${r.message}»</div>`
         ).join('') || '<p style="color:var(--muted); font-size:0.86rem;">Sin mensajes recientes.</p>';
@@ -287,8 +301,8 @@
             <div class="card">
               <h3>Últimos calendarios creados (${k.total_primary || 0})</h3>
               <div style="overflow-x:auto;">
-                <table style="min-width:460px;">
-                  <thead><tr><th>Título</th><th>Personas</th><th>Modo</th><th>Listas</th><th>Abiertas</th></tr></thead>
+                <table style="min-width:480px;">
+                  <thead><tr><th>Calendario</th><th>Fecha</th><th>Modo</th><th>Tema</th><th>Listas</th><th>Abiertas</th></tr></thead>
                   <tbody>${items}</tbody>
                 </table>
               </div>
@@ -302,11 +316,53 @@
           </div>`;
       } else if (id === 'sivisecraft') {
         const orders = d.recent_orders || [];
+        const funnelBars = barsHTML({
+          'Visitas portada': f.landing_views || 0,
+          'Vistas catálogo': f.catalog_views || 0,
+          'Vistas ficha producto': f.detail_views || 0,
+          'Añadidos al carrito': f.cart_adds || 0,
+          'Aperturas de checkout': f.checkout_opens || 0,
+          'Intentos de pedido': f.orders_submitted || 0,
+          'Pedidos confirmados': orders.length
+        });
+        const ordersTable = orders.length
+          ? `<div style="overflow-x:auto;"><table style="min-width:460px;"><thead><tr><th>Pedido</th><th>Cliente</th><th>Pago</th><th>Total</th><th>Estado</th></tr></thead><tbody>${orders.map(o => `<tr><td><strong>${o.order_id || o.id || '—'}</strong></td><td>${o.customer_name || '—'}</td><td>${o.payment_method || '—'}</td><td><strong>${o.total || 0} €</strong></td><td>${o.status || '—'}</td></tr>`).join('')}</tbody></table></div>`
+          : '<p style="color:var(--muted); font-size:0.88rem;">Aún no hay pedidos confirmados en la web (solo intentos de prueba/checkout).</p>';
         extraBlock = `
+          <div class="grid-2">
+            <div class="card">
+              <h3>Productos más vistos / añadidos</h3>
+              ${barsHTML(t.top_products)}
+            </div>
+            <div class="card">
+              <h3>Embudo de compra completo</h3>
+              ${funnelBars}
+            </div>
+          </div>
           <div class="card">
-            <h3>Embudo de compra y pedidos</h3>
-            <p style="margin-bottom:12px;">Pedidos confirmados: <strong>${orders.length}</strong> · Intentos de checkout: <strong>${f.orders_submitted || 0}</strong> · Añadidos al carrito: <strong>${f.cart_adds || 0}</strong></p>
-            ${barsHTML(t.top_pages)}
+            <h3>Pedidos confirmados (${orders.length})</h3>
+            ${ordersTable}
+          </div>`;
+      } else if (id === 'espaciosintra') {
+        const sintraFunnel = barsHTML({
+          'Visitas portada': f.landing_views || 0,
+          'Vistas /tarifas/': f.tarifas_views || 0,
+          'Vistas galería': f.galeria_views || 0,
+          'Vistas /reservar/': f.reservar_views || 0,
+          'Tarifas seleccionadas': f.tarifa_selects || 0,
+          'Clics a WhatsApp': f.whatsapp_clicks || 0,
+          'Clics a teléfono': f.phone_clicks || 0
+        });
+        extraBlock = `
+          <div class="grid-2">
+            <div class="card">
+              <h3>Páginas más visitadas</h3>
+              ${barsHTML(t.top_pages)}
+            </div>
+            <div class="card">
+              <h3>Embudo de interés y reservas</h3>
+              ${sintraFunnel}
+            </div>
           </div>`;
       } else {
         extraBlock = `
