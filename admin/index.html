@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de Estadísticas · Sivise Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fcfbf9;
+      --surface: #ffffff;
+      --soft: #f5f3ee;
+      --ink: #0c0d0f;
+      --muted: #4b5563;
+      --border: #d6d3cd;
+      --red: #e73a3c;
+      --yellow: #f1bf24;
+      --blue: #1655d4;
+      --green: #0f766e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; padding-bottom: 56px; }
+    .mondrian-bar { display: flex; height: 9px; width: 100%; border-bottom: 2px solid var(--ink); }
+    .mb-r { width: 22%; background: var(--red); border-right: 2px solid var(--ink); }
+    .mb-y { width: 14%; background: var(--yellow); border-right: 2px solid var(--ink); }
+    .mb-w { flex: 1; background: var(--bg); border-right: 2px solid var(--ink); }
+    .mb-b { width: 24%; background: var(--blue); }
+    .holding-nav { background: var(--soft); border-bottom: 2px solid var(--ink); padding: 8px 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.82rem; font-weight: 700; }
+    .holding-nav a { color: var(--ink); text-decoration: none; padding: 4px 10px; border: 1.5px solid var(--ink); background: var(--surface); }
+    .holding-nav a.active { background: var(--ink); color: #fff; }
+    header { background: var(--surface); border-bottom: 2px solid var(--ink); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    header h1 { font-size: 1.25rem; font-weight: 800; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--ink); background: var(--soft); padding: 4px 10px; font-size: 0.78rem; font-weight: 700; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px; }
+    .auth-box { max-width: 420px; margin: 54px auto; background: var(--surface); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--yellow); padding: 26px; }
+    .auth-box h2 { font-size: 1.25rem; margin-bottom: 8px; }
+    .auth-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
+    .auth-form { display: flex; gap: 8px; }
+    .auth-form input { flex: 1; padding: 10px 12px; border: 2px solid var(--ink); font-size: 0.95rem; background: #fff; color: var(--ink); }
+    .btn { background: var(--blue); color: #fff; border: 2px solid var(--ink); padding: 9px 15px; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
+    .btn-ghost { background: var(--surface); color: var(--ink); border: 2px solid var(--ink); padding: 7px 12px; font-weight: 700; cursor: pointer; font-size: 0.82rem; }
+    .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi { background: var(--surface); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 16px 18px; }
+    .kpi.red { box-shadow: 4px 4px 0 var(--red); }
+    .kpi.yellow { box-shadow: 4px 4px 0 var(--yellow); }
+    .kpi.blue { box-shadow: 4px 4px 0 var(--blue); }
+    .kpi-label { font-size: 0.78rem; text-transform: uppercase; font-weight: 800; color: var(--muted); letter-spacing: 0.03em; }
+    .kpi-val { font-size: 1.9rem; font-weight: 800; margin: 4px 0; font-family: 'JetBrains Mono', monospace; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 18px 20px; }
+    .card h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.02em; }
+    .bar-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-bottom: 10px; font-size: 0.88rem; }
+    .bar-track { grid-column: 1 / -1; height: 8px; background: var(--soft); border: 1px solid var(--border); }
+    .bar-fill { height: 100%; background: var(--blue); }
+    .hidden { display: none !important; }
+    .error-msg { color: #b91c1c; font-size: 0.86rem; font-weight: 600; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="mondrian-bar"><div class="mb-r"></div><div class="mb-y"></div><div class="mb-w"></div><div class="mb-b"></div></div>
+  <nav class="holding-nav">
+    <span>Paneles del Holding:</span>
+    <a href="https://vadvent.fly.dev/admin">🎄 vAdvent</a>
+    <a href="https://www.sivisecraft.es/admin">🛠️ SiviseCraft</a>
+    <a href="https://www.espaciosintra.es/admin/">🎉 Espacio Sintra</a>
+    <a href="https://www.sivisestudio.es/admin/" class="active">🎨 Sivise Studio</a>
+  </nav>
+  <header>
+    <div>
+      <h1>🎨 Estadísticas · Sivise Studio</h1>
+      <span class="badge">Sin cookies · 100 % privado (RGPD)</span>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-ghost" onclick="loadStats()">🔄 Actualizar</button>
+      <button class="btn-ghost" onclick="logout()">Salir</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="auth-section" class="auth-box">
+      <h2>Acceso privado</h2>
+      <p>Introduce tu clave de administración para ver las visitas reales de <strong>www.sivisestudio.es</strong>.</p>
+      <form class="auth-form" onsubmit="event.preventDefault(); login();">
+        <input type="password" id="admin-key-input" placeholder="Clave de acceso" required>
+        <button type="submit" class="btn">Entrar</button>
+      </form>
+      <div id="auth-error" class="error-msg"></div>
+    </section>
+
+    <section id="dash-section" class="hidden">
+      <div class="grid-kpi">
+        <div class="kpi blue">
+          <div class="kpi-label">Visitas hoy</div>
+          <div class="kpi-val" id="k-today-pv">0</div>
+          <div class="kpi-sub"><span id="k-today-uv">0</span> visitantes únicos hoy</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Visitas totales</div>
+          <div class="kpi-val" id="k-total-pv">0</div>
+          <div class="kpi-sub"><span id="k-total-uv">0</span> visitantes únicos acumulados</div>
+        </div>
+        <div class="kpi red">
+          <div class="kpi-label">Proyectos abiertos</div>
+          <div class="kpi-val" id="k-proj">0</div>
+          <div class="kpi-sub"><span id="k-form">0</span> consultas enviadas por formulario</div>
+        </div>
+        <div class="kpi yellow">
+          <div class="kpi-label">Tiempo medio</div>
+          <div class="kpi-val" id="k-dur">0 s</div>
+          <div class="kpi-sub">Retención: <span id="k-ret">0 %</span> · Móvil: <span id="k-mob">0 %</span></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>De dónde vienen las visitas</h3>
+          <div id="list-sources"></div>
+        </div>
+        <div class="card">
+          <h3>Páginas más visitadas</h3>
+          <div id="list-pages"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = 'https://www.sivisecraft.es/api/admin/stats?project=sivisestudio';
+    const KEY_STORAGE = 'sivisestudio_admin_key';
+
+    function getKey() { return localStorage.getItem(KEY_STORAGE) || ''; }
+    function logout() { localStorage.removeItem(KEY_STORAGE); location.reload(); }
+
+    function login() {
+      const k = document.getElementById('admin-key-input').value.trim();
+      if (!k) return;
+      localStorage.setItem(KEY_STORAGE, k);
+      loadStats();
+    }
+
+    function renderBars(elId, obj) {
+      const el = document.getElementById(elId);
+      const entries = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]);
+      if (!entries.length) { el.innerHTML = '<p style="color:var(--muted); font-size:0.88rem;">Aún sin datos registrados.</p>'; return; }
+      const max = Math.max(...entries.map(e => e[1]), 1);
+      el.innerHTML = entries.map(([label, val]) => `
+        <div class="bar-row">
+          <span><strong>${label}</strong></span>
+          <span>${val}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((val / max) * 100)}%"></div></div>
+        </div>
+      `).join('');
+    }
+
+    async function loadStats() {
+      const key = getKey();
+      const errEl = document.getElementById('auth-error');
+      errEl.textContent = '';
+      if (!key) {
+        document.getElementById('auth-section').classList.remove('hidden');
+        document.getElementById('dash-section').classList.add('hidden');
+        return;
+      }
+      try {
+        const res = await fetch(API_URL, { headers: { 'x-admin-key': key } });
+        if (res.status === 401 || res.status === 403) {
+          localStorage.removeItem(KEY_STORAGE);
+          errEl.textContent = 'Clave incorrecta. Vuelve a intentarlo.';
+          document.getElementById('auth-section').classList.remove('hidden');
+          document.getElementById('dash-section').classList.add('hidden');
+          return;
+        }
+        const data = await res.json();
+        const t = data.traffic || {};
+        const f = t.funnel || {};
+        const dev = t.by_device || {};
+        const totDev = (dev.mobile || 0) + (dev.desktop || 0);
+        const mobPct = totDev ? Math.round(((dev.mobile || 0) / totDev) * 100) : 0;
+
+        document.getElementById('k-today-pv').textContent = t.today_pageviews || 0;
+        document.getElementById('k-today-uv').textContent = t.today_unique_visitors || 0;
+        document.getElementById('k-total-pv').textContent = t.total_pageviews || 0;
+        document.getElementById('k-total-uv').textContent = t.unique_visitors || 0;
+        document.getElementById('k-proj').textContent = f.project_opens || 0;
+        document.getElementById('k-form').textContent = f.contact_submits || 0;
+        const sec = Math.round(t.avg_duration_sec || 0);
+        document.getElementById('k-dur').textContent = sec >= 60 ? `${Math.floor(sec/60)}m ${sec%60}s` : `${sec} s`;
+        document.getElementById('k-ret').textContent = `${t.retention_rate_pct || 0} %`;
+        document.getElementById('k-mob').textContent = `${mobPct} %`;
+
+        renderBars('list-sources', t.by_source);
+        renderBars('list-pages', t.top_pages);
+
+        document.getElementById('auth-section').classList.add('hidden');
+        document.getElementById('dash-section').classList.remove('hidden');
+      } catch (e) {
+        errEl.textContent = 'No se pudo conectar con las estadísticas.';
+      }
+    }
+
+    loadStats();
+  </script>
+</body>
+</html>
