@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Panel de Estadísticas · Sivise Studio</title>
+  <title>Panel Único del Holding · Sivise Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -22,115 +22,117 @@
       --green: #0f766e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; padding-bottom: 56px; }
-    .mondrian-bar { display: flex; height: 9px; width: 100%; border-bottom: 2px solid var(--ink); }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; padding-bottom: 64px; }
+    .mondrian-bar { display: flex; height: 10px; width: 100%; border-bottom: 2px solid var(--ink); }
     .mb-r { width: 22%; background: var(--red); border-right: 2px solid var(--ink); }
     .mb-y { width: 14%; background: var(--yellow); border-right: 2px solid var(--ink); }
     .mb-w { flex: 1; background: var(--bg); border-right: 2px solid var(--ink); }
     .mb-b { width: 24%; background: var(--blue); }
-    .holding-nav { background: var(--soft); border-bottom: 2px solid var(--ink); padding: 8px 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.82rem; font-weight: 700; }
-    .holding-nav a { color: var(--ink); text-decoration: none; padding: 4px 10px; border: 1.5px solid var(--ink); background: var(--surface); }
-    .holding-nav a.active { background: var(--ink); color: #fff; }
-    header { background: var(--surface); border-bottom: 2px solid var(--ink); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    header { background: var(--surface); border-bottom: 2px solid var(--ink); padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; position: sticky; top: 0; z-index: 50; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-tag { background: var(--ink); color: #fff; font-family: 'JetBrains Mono', monospace; font-weight: 800; padding: 6px 10px; font-size: 0.85rem; box-shadow: 3px 3px 0 var(--yellow); }
     header h1 { font-size: 1.25rem; font-weight: 800; }
-    .badge { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--ink); background: var(--soft); padding: 4px 10px; font-size: 0.78rem; font-weight: 700; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px; }
-    .auth-box { max-width: 420px; margin: 54px auto; background: var(--surface); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--yellow); padding: 26px; }
-    .auth-box h2 { font-size: 1.25rem; margin-bottom: 8px; }
-    .auth-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
+    .subtitle { font-size: 0.84rem; color: var(--muted); }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 24px 18px; }
+    .btn { background: var(--blue); color: #fff; border: 2px solid var(--ink); padding: 9px 15px; font-weight: 700; cursor: pointer; font-size: 0.86rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-ghost { background: var(--surface); color: var(--ink); border: 2px solid var(--ink); padding: 7px 12px; font-weight: 700; cursor: pointer; font-size: 0.82rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-ghost:hover, .btn:hover { box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px); }
+
+    .auth-box { max-width: 440px; margin: 64px auto; background: var(--surface); border: 2px solid var(--ink); box-shadow: 7px 7px 0 var(--yellow); padding: 28px; }
+    .auth-box h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+    .auth-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
     .auth-form { display: flex; gap: 8px; }
-    .auth-form input { flex: 1; padding: 10px 12px; border: 2px solid var(--ink); font-size: 0.95rem; background: #fff; color: var(--ink); }
-    .btn { background: var(--blue); color: #fff; border: 2px solid var(--ink); padding: 9px 15px; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
-    .btn-ghost { background: var(--surface); color: var(--ink); border: 2px solid var(--ink); padding: 7px 12px; font-weight: 700; cursor: pointer; font-size: 0.82rem; }
-    .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .auth-form input { flex: 1; padding: 10px 12px; border: 2px solid var(--ink); font-size: 0.95rem; background: #fff; color: var(--ink); font-weight: 600; }
+    .error-msg { color: #b91c1c; font-size: 0.86rem; font-weight: 700; margin-top: 12px; }
+
+    /* Pestañas de sitios */
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; border-bottom: 2px solid var(--ink); padding-bottom: 14px; }
+    .tab-btn { background: var(--surface); color: var(--ink); border: 2px solid var(--ink); padding: 9px 16px; font-size: 0.88rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+    .tab-btn.active { background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--blue); }
+
+    .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 22px; }
     .kpi { background: var(--surface); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 16px 18px; }
     .kpi.red { box-shadow: 4px 4px 0 var(--red); }
     .kpi.yellow { box-shadow: 4px 4px 0 var(--yellow); }
     .kpi.blue { box-shadow: 4px 4px 0 var(--blue); }
+    .kpi.green { box-shadow: 4px 4px 0 var(--green); }
     .kpi-label { font-size: 0.78rem; text-transform: uppercase; font-weight: 800; color: var(--muted); letter-spacing: 0.03em; }
-    .kpi-val { font-size: 1.9rem; font-weight: 800; margin: 4px 0; font-family: 'JetBrains Mono', monospace; }
+    .kpi-val { font-size: 1.85rem; font-weight: 800; margin: 4px 0; font-family: 'JetBrains Mono', monospace; }
     .kpi-sub { font-size: 0.82rem; color: var(--muted); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 20px; }
     .card { background: var(--surface); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 18px 20px; }
-    .card h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.02em; }
-    .bar-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-bottom: 10px; font-size: 0.88rem; }
+    .card h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.02em; display: flex; justify-content: space-between; align-items: center; }
+
+    .table-wrap { background: var(--surface); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); overflow-x: auto; margin-bottom: 22px; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th { background: var(--soft); text-align: left; padding: 12px 14px; font-size: 0.78rem; text-transform: uppercase; font-weight: 800; border-bottom: 2px solid var(--ink); }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    tr:hover td { background: #faf8f4; }
+
+    .bar-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-bottom: 10px; font-size: 0.86rem; }
     .bar-track { grid-column: 1 / -1; height: 8px; background: var(--soft); border: 1px solid var(--border); }
     .bar-fill { height: 100%; background: var(--blue); }
+    .pill-ok { background: #d1fae5; color: #065f46; border: 1.5px solid #065f46; padding: 2px 8px; font-size: 0.76rem; font-weight: 800; }
+    .pill-err { background: #fee2e2; color: #991b1b; border: 1.5px solid #991b1b; padding: 2px 8px; font-size: 0.76rem; font-weight: 800; }
     .hidden { display: none !important; }
-    .error-msg { color: #b91c1c; font-size: 0.86rem; font-weight: 600; margin-top: 10px; }
+    .updated-at { font-size: 0.8rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
   </style>
 </head>
 <body>
   <div class="mondrian-bar"><div class="mb-r"></div><div class="mb-y"></div><div class="mb-w"></div><div class="mb-b"></div></div>
-  <nav class="holding-nav">
-    <span>Paneles del Holding:</span>
-    <a href="https://vadvent.fly.dev/admin">🎄 vAdvent</a>
-    <a href="https://www.sivisecraft.es/admin">🛠️ SiviseCraft</a>
-    <a href="https://www.espaciosintra.es/admin/">🎉 Espacio Sintra</a>
-    <a href="https://www.sivisestudio.es/admin/" class="active">🎨 Sivise Studio</a>
-  </nav>
+
   <header>
-    <div>
-      <h1>🎨 Estadísticas · Sivise Studio</h1>
-      <span class="badge">Sin cookies · 100 % privado (RGPD)</span>
+    <div class="brand">
+      <span class="brand-tag">SIVISE</span>
+      <div>
+        <h1>Panel Único del Holding</h1>
+        <div class="subtitle">Las 4 webs en vivo con una sola contraseña · Analítica 100 % sin cookies</div>
+      </div>
     </div>
-    <div style="display:flex; gap:8px;">
-      <button class="btn-ghost" onclick="loadStats()">🔄 Actualizar</button>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <span id="updated-at" class="updated-at"></span>
+      <button class="btn-ghost" onclick="loadAll()">🔄 Actualizar ahora</button>
       <button class="btn-ghost" onclick="logout()">Salir</button>
     </div>
   </header>
 
   <main class="container">
     <section id="auth-section" class="auth-box">
-      <h2>Acceso privado</h2>
-      <p>Introduce tu clave de administración para ver las visitas reales de <strong>www.sivisestudio.es</strong>.</p>
+      <h2>Acceso único al Holding</h2>
+      <p>Introduce tu contraseña una sola vez para consultar en vivo las métricas de <strong>vAdvent</strong>, <strong>SiviseCraft</strong>, <strong>Espacio Sintra</strong> y <strong>Sivise Studio</strong>.</p>
       <form class="auth-form" onsubmit="event.preventDefault(); login();">
-        <input type="password" id="admin-key-input" placeholder="Clave de acceso" required>
+        <input type="password" id="admin-key-input" placeholder="Contraseña de administración" required>
         <button type="submit" class="btn">Entrar</button>
       </form>
       <div id="auth-error" class="error-msg"></div>
     </section>
 
     <section id="dash-section" class="hidden">
-      <div class="grid-kpi">
-        <div class="kpi blue">
-          <div class="kpi-label">Visitas hoy</div>
-          <div class="kpi-val" id="k-today-pv">0</div>
-          <div class="kpi-sub"><span id="k-today-uv">0</span> visitantes únicos hoy</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Visitas totales</div>
-          <div class="kpi-val" id="k-total-pv">0</div>
-          <div class="kpi-sub"><span id="k-total-uv">0</span> visitantes únicos acumulados</div>
-        </div>
-        <div class="kpi red">
-          <div class="kpi-label">Proyectos abiertos</div>
-          <div class="kpi-val" id="k-proj">0</div>
-          <div class="kpi-sub"><span id="k-form">0</span> consultas enviadas por formulario</div>
-        </div>
-        <div class="kpi yellow">
-          <div class="kpi-label">Tiempo medio</div>
-          <div class="kpi-val" id="k-dur">0 s</div>
-          <div class="kpi-sub">Retención: <span id="k-ret">0 %</span> · Móvil: <span id="k-mob">0 %</span></div>
-        </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">📊 Resumen Global (4 webs)</button>
+        <button class="tab-btn" data-tab="vadvent" onclick="switchTab('vadvent')">🎄 vAdvent</button>
+        <button class="tab-btn" data-tab="sivisecraft" onclick="switchTab('sivisecraft')">🛠️ SiviseCraft</button>
+        <button class="tab-btn" data-tab="espaciosintra" onclick="switchTab('espaciosintra')">🎉 Espacio Sintra</button>
+        <button class="tab-btn" data-tab="sivisestudio" onclick="switchTab('sivisestudio')">🎨 Sivise Studio</button>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h3>De dónde vienen las visitas</h3>
-          <div id="list-sources"></div>
-        </div>
-        <div class="card">
-          <h3>Páginas más visitadas</h3>
-          <div id="list-pages"></div>
-        </div>
-      </div>
+      <div id="tab-content"></div>
     </section>
   </main>
 
   <script>
-    const API_URL = 'https://www.sivisecraft.es/api/admin/stats?project=sivisestudio';
-    const KEY_STORAGE = 'sivisestudio_admin_key';
+    const KEY_STORAGE = 'sivise_holding_admin_key';
+    const SITES = [
+      { id: 'vadvent', name: '🎄 vAdvent', url: 'https://vadvent.fly.dev/api/admin/stats', web: 'https://vadvent.fly.dev/' },
+      { id: 'sivisecraft', name: '🛠️ SiviseCraft', url: 'https://www.sivisecraft.es/api/admin/stats', web: 'https://www.sivisecraft.es/' },
+      { id: 'espaciosintra', name: '🎉 Espacio Sintra', url: 'https://www.sivisecraft.es/api/admin/stats?project=espaciosintra', web: 'https://www.espaciosintra.es/' },
+      { id: 'sivisestudio', name: '🎨 Sivise Studio', url: 'https://www.sivisecraft.es/api/admin/stats?project=sivisestudio', web: 'https://www.sivisestudio.es/' }
+    ];
+
+    let state = { data: {}, activeTab: 'overview' };
 
     function getKey() { return localStorage.getItem(KEY_STORAGE) || ''; }
     function logout() { localStorage.removeItem(KEY_STORAGE); location.reload(); }
@@ -139,15 +141,19 @@
       const k = document.getElementById('admin-key-input').value.trim();
       if (!k) return;
       localStorage.setItem(KEY_STORAGE, k);
-      loadStats();
+      loadAll();
     }
 
-    function renderBars(elId, obj) {
-      const el = document.getElementById(elId);
-      const entries = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]);
-      if (!entries.length) { el.innerHTML = '<p style="color:var(--muted); font-size:0.88rem;">Aún sin datos registrados.</p>'; return; }
+    function fmtDur(sec) {
+      const s = Math.round(sec || 0);
+      return s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s} s`;
+    }
+
+    function barsHTML(obj) {
+      const entries = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      if (!entries.length) return '<p style="color:var(--muted); font-size:0.86rem;">Sin datos registrados todavía.</p>';
       const max = Math.max(...entries.map(e => e[1]), 1);
-      el.innerHTML = entries.map(([label, val]) => `
+      return entries.map(([label, val]) => `
         <div class="bar-row">
           <span><strong>${label}</strong></span>
           <span>${val}</span>
@@ -156,7 +162,203 @@
       `).join('');
     }
 
-    async function loadStats() {
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      renderActiveTab();
+    }
+
+    function siteSummaryMetric(id, d) {
+      if (!d || !d.ok) return 'Sin respuesta';
+      const t = d.traffic || {};
+      const f = t.funnel || {};
+      if (id === 'vadvent') {
+        const k = d.kpis || {};
+        return `<strong>${k.total_primary || 0} calendarios</strong> · ${k.total_actions_ready || 0} sorpresas · Conv. ${t.landing_conversion_pct || 0} %`;
+      }
+      if (id === 'sivisecraft') {
+        const orders = Array.isArray(d.recent_orders) ? d.recent_orders.length : 0;
+        return `<strong>${orders} pedidos</strong> (${f.orders_submitted || 0} intentos checkout)`;
+      }
+      if (id === 'espaciosintra') {
+        return `Vistas a /tarifas/: <strong>${f.tarifas_views || 0}</strong> · Clics WhatsApp: <strong>${f.whatsapp_clicks || 0}</strong>`;
+      }
+      return `Proyectos abiertos: <strong>${f.project_opens || 0}</strong> · Consultas: <strong>${f.contact_submits || 0}</strong>`;
+    }
+
+    function renderOverview() {
+      let online = 0, todayPV = 0, todayUV = 0, totalPV = 0, totalUV = 0;
+      SITES.forEach(s => {
+        const d = state.data[s.id];
+        if (d && d.ok) {
+          online++;
+          const t = d.traffic || {};
+          todayPV += t.today_pageviews || 0;
+          todayUV += t.today_unique_visitors || 0;
+          totalPV += t.total_pageviews || 0;
+          totalUV += t.unique_visitors || 0;
+        }
+      });
+
+      const rows = SITES.map(s => {
+        const d = state.data[s.id];
+        const ok = d && d.ok;
+        const t = (d && d.traffic) || {};
+        const topSrc = Object.entries(t.by_source || {}).sort((a,b) => b[1]-a[1]).slice(0,2).map(([k,v]) => `${k}: ${v}`).join(' · ') || '—';
+        return `<tr>
+          <td><strong>${s.name}</strong><br><a href="${s.web}" target="_blank" style="font-size:0.78rem; color:var(--blue);">${s.web.replace('https://','')}</a></td>
+          <td>${ok ? '<span class="pill-ok">🟢 Online</span>' : '<span class="pill-err">🔴 Error</span>'}</td>
+          <td><strong>${t.unique_visitors || 0}</strong><br><span style="font-size:0.78rem; color:var(--muted);">${t.today_unique_visitors || 0} hoy</span></td>
+          <td><strong>${t.total_pageviews || 0}</strong><br><span style="font-size:0.78rem; color:var(--muted);">${t.today_pageviews || 0} hoy</span></td>
+          <td>${fmtDur(t.avg_duration_sec)}<br><span style="font-size:0.78rem; color:var(--muted);">Retención ${t.retention_rate_pct || 0} %</span></td>
+          <td>${topSrc}</td>
+          <td>${siteSummaryMetric(s.id, d)}</td>
+          <td><button class="btn-ghost" onclick="switchTab('${s.id}')">Ver detalle</button></td>
+        </tr>`;
+      }).join('');
+
+      return `
+        <div class="grid-kpi">
+          <div class="kpi green">
+            <div class="kpi-label">Estado de las webs</div>
+            <div class="kpi-val">${online} / 4</div>
+            <div class="kpi-sub">Webs respondiendo en tiempo real</div>
+          </div>
+          <div class="kpi blue">
+            <div class="kpi-label">Visitas hoy (4 webs)</div>
+            <div class="kpi-val">${todayPV}</div>
+            <div class="kpi-sub">${todayUV} visitantes únicos hoy</div>
+          </div>
+          <div class="kpi yellow">
+            <div class="kpi-label">Visitas acumuladas</div>
+            <div class="kpi-val">${totalPV}</div>
+            <div class="kpi-sub">${totalUV} visitantes únicos totales</div>
+          </div>
+          <div class="kpi red">
+            <div class="kpi-label">Hito activo (vAdvent)</div>
+            <div class="kpi-val">${(state.data.vadvent?.kpis?.total_primary) || 0} cals</div>
+            <div class="kpi-sub">${(state.data.vadvent?.kpis?.total_actions_ready) || 0} sorpresas subidas</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Proyecto</th>
+                <th>Estado</th>
+                <th>Visitantes únicos</th>
+                <th>Páginas vistas</th>
+                <th>Tiempo y retención</th>
+                <th>Orígenes principales</th>
+                <th>Actividad / Negocio</th>
+                <th>Detalle</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderSiteDetail(id) {
+      const site = SITES.find(s => s.id === id);
+      const d = state.data[id];
+      if (!d || !d.ok) {
+        return `<div class="card"><h3>${site.name}</h3><p style="color:#b91c1c; font-weight:700;">No se pudieron cargar los datos de este sitio (${d?.error || 'sin respuesta'}).</p></div>`;
+      }
+      const t = d.traffic || {};
+      const f = t.funnel || {};
+      const dev = t.by_device || {};
+      const totDev = (dev.mobile || 0) + (dev.desktop || 0);
+      const mobPct = totDev ? Math.round(((dev.mobile || 0) / totDev) * 100) : 0;
+
+      let extraBlock = '';
+      if (id === 'vadvent') {
+        const k = d.kpis || {};
+        const items = (d.recent_items || []).slice(0, 8).map(c =>
+          `<tr><td><strong>${c.title || c.slug}</strong></td><td>${c.person_a_name} &amp; ${c.person_b_name}</td><td>${c.mode}</td><td><strong>${c.ready_count}</strong></td><td>${c.opened_count}</td></tr>`
+        ).join('');
+        const fbs = (d.feedback_reports || []).map(r =>
+          `<div style="padding:10px 12px; background:var(--soft); border-left:4px solid var(--blue); margin-bottom:8px;"><strong>${r.category}:</strong> «${r.message}»</div>`
+        ).join('') || '<p style="color:var(--muted); font-size:0.86rem;">Sin mensajes recientes.</p>';
+        extraBlock = `
+          <div class="grid-2">
+            <div class="card">
+              <h3>Últimos calendarios creados (${k.total_primary || 0})</h3>
+              <div style="overflow-x:auto;">
+                <table style="min-width:460px;">
+                  <thead><tr><th>Título</th><th>Personas</th><th>Modo</th><th>Listas</th><th>Abiertas</th></tr></thead>
+                  <tbody>${items}</tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Mensajes de usuarios (${k.total_feedback || 0})</h3>
+              ${fbs}
+              <h3 style="margin-top:20px;">Tipos de sorpresa subidas</h3>
+              ${barsHTML(d.breakdowns?.by_surprise_type)}
+            </div>
+          </div>`;
+      } else if (id === 'sivisecraft') {
+        const orders = d.recent_orders || [];
+        extraBlock = `
+          <div class="card">
+            <h3>Embudo de compra y pedidos</h3>
+            <p style="margin-bottom:12px;">Pedidos confirmados: <strong>${orders.length}</strong> · Intentos de checkout: <strong>${f.orders_submitted || 0}</strong> · Añadidos al carrito: <strong>${f.cart_adds || 0}</strong></p>
+            ${barsHTML(t.top_pages)}
+          </div>`;
+      } else {
+        extraBlock = `
+          <div class="card">
+            <h3>Páginas más visitadas</h3>
+            ${barsHTML(t.top_pages)}
+          </div>`;
+      }
+
+      return `
+        <div class="grid-kpi">
+          <div class="kpi blue">
+            <div class="kpi-label">Visitas hoy</div>
+            <div class="kpi-val">${t.today_pageviews || 0}</div>
+            <div class="kpi-sub">${t.today_unique_visitors || 0} visitantes únicos hoy</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Visitas acumuladas</div>
+            <div class="kpi-val">${t.total_pageviews || 0}</div>
+            <div class="kpi-sub">${t.unique_visitors || 0} visitantes únicos totales</div>
+          </div>
+          <div class="kpi yellow">
+            <div class="kpi-label">Tiempo medio y retención</div>
+            <div class="kpi-val">${fmtDur(t.avg_duration_sec)}</div>
+            <div class="kpi-sub">Retención: ${t.retention_rate_pct || 0} % · Móvil: ${mobPct} %</div>
+          </div>
+          <div class="kpi red">
+            <div class="kpi-label">Actividad clave</div>
+            <div class="kpi-val" style="font-size:1.15rem; font-family:inherit; margin-top:10px;">${siteSummaryMetric(id, d)}</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>De dónde vienen las visitas</h3>
+            ${barsHTML(t.by_source)}
+          </div>
+          <div class="card">
+            <h3>Dispositivos</h3>
+            ${barsHTML({ 'Móvil': dev.mobile || 0, 'Ordenador': dev.desktop || 0 })}
+          </div>
+        </div>
+        ${extraBlock}
+      `;
+    }
+
+    function renderActiveTab() {
+      const box = document.getElementById('tab-content');
+      box.innerHTML = state.activeTab === 'overview' ? renderOverview() : renderSiteDetail(state.activeTab);
+    }
+
+    async function loadAll() {
       const key = getKey();
       const errEl = document.getElementById('auth-error');
       errEl.textContent = '';
@@ -165,44 +367,38 @@
         document.getElementById('dash-section').classList.add('hidden');
         return;
       }
-      try {
-        const res = await fetch(API_URL, { headers: { 'x-admin-key': key } });
-        if (res.status === 401 || res.status === 403) {
-          localStorage.removeItem(KEY_STORAGE);
-          errEl.textContent = 'Clave incorrecta. Vuelve a intentarlo.';
-          document.getElementById('auth-section').classList.remove('hidden');
-          document.getElementById('dash-section').classList.add('hidden');
-          return;
+
+      let unauthorized = false;
+      await Promise.all(SITES.map(async s => {
+        try {
+          const res = await fetch(s.url, { headers: { 'x-admin-key': key } });
+          if (res.status === 401 || res.status === 403) {
+            unauthorized = true;
+            state.data[s.id] = { ok: false, error: 'Clave incorrecta' };
+            return;
+          }
+          state.data[s.id] = await res.json();
+        } catch (e) {
+          state.data[s.id] = { ok: false, error: 'Error de conexión' };
         }
-        const data = await res.json();
-        const t = data.traffic || {};
-        const f = t.funnel || {};
-        const dev = t.by_device || {};
-        const totDev = (dev.mobile || 0) + (dev.desktop || 0);
-        const mobPct = totDev ? Math.round(((dev.mobile || 0) / totDev) * 100) : 0;
+      }));
 
-        document.getElementById('k-today-pv').textContent = t.today_pageviews || 0;
-        document.getElementById('k-today-uv').textContent = t.today_unique_visitors || 0;
-        document.getElementById('k-total-pv').textContent = t.total_pageviews || 0;
-        document.getElementById('k-total-uv').textContent = t.unique_visitors || 0;
-        document.getElementById('k-proj').textContent = f.project_opens || 0;
-        document.getElementById('k-form').textContent = f.contact_submits || 0;
-        const sec = Math.round(t.avg_duration_sec || 0);
-        document.getElementById('k-dur').textContent = sec >= 60 ? `${Math.floor(sec/60)}m ${sec%60}s` : `${sec} s`;
-        document.getElementById('k-ret').textContent = `${t.retention_rate_pct || 0} %`;
-        document.getElementById('k-mob').textContent = `${mobPct} %`;
-
-        renderBars('list-sources', t.by_source);
-        renderBars('list-pages', t.top_pages);
-
-        document.getElementById('auth-section').classList.add('hidden');
-        document.getElementById('dash-section').classList.remove('hidden');
-      } catch (e) {
-        errEl.textContent = 'No se pudo conectar con las estadísticas.';
+      const anyOk = Object.values(state.data).some(x => x && x.ok);
+      if (unauthorized && !anyOk) {
+        localStorage.removeItem(KEY_STORAGE);
+        errEl.textContent = 'Contraseña incorrecta. Vuelve a intentarlo.';
+        document.getElementById('auth-section').classList.remove('hidden');
+        document.getElementById('dash-section').classList.add('hidden');
+        return;
       }
+
+      document.getElementById('auth-section').classList.add('hidden');
+      document.getElementById('dash-section').classList.remove('hidden');
+      document.getElementById('updated-at').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      renderActiveTab();
     }
 
-    loadStats();
+    loadAll();
   </script>
 </body>
 </html>
