@@ -79,6 +79,75 @@
     .pill-err { background: #fee2e2; color: #991b1b; border: 1.5px solid #991b1b; padding: 2px 8px; font-size: 0.76rem; font-weight: 800; }
     .hidden { display: none !important; }
     .updated-at { font-size: 0.8rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+    /* Selector de estado y botón discreto */
+    .status-select {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 8px;
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      min-width: 175px;
+    }
+    .status-select:disabled { opacity: 0.6; cursor: wait; }
+    .btn-subtle {
+      background: var(--soft);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      padding: 5px 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.78rem;
+      text-transform: none;
+      letter-spacing: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-subtle:hover:not(:disabled) { background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); transform: translate(-1px, -1px); }
+    .btn-subtle:disabled { opacity: 0.6; cursor: wait; }
+
+    /* Toast de avisos / diagnóstico */
+    .toast-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 420px;
+      width: calc(100vw - 36px);
+    }
+    .toast {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .toast.ok { border-left: 6px solid var(--green); }
+    .toast.warn { border-left: 6px solid var(--yellow); }
+    .toast.err { border-left: 6px solid var(--red); }
+    .toast-body { flex: 1; word-break: break-word; }
+    .toast-body strong { display: block; margin-bottom: 3px; }
+    .toast-close {
+      background: transparent;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--ink);
+      padding: 0 4px;
+    }
   </style>
 </head>
 <body>
@@ -123,6 +192,8 @@
     </section>
   </main>
 
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
   <script>
     const KEY_STORAGE = 'sivise_holding_admin_key';
     const SITES = [
@@ -147,6 +218,148 @@
     function fmtDur(sec) {
       const s = Math.round(sec || 0);
       return s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s} s`;
+    }
+
+    const ORDER_STATUS_OPTIONS = [
+      { value: 'PENDIENTE_BIZUM', label: '⏳ Pendiente Bizum' },
+      { value: 'PAGADO_BIZUM', label: '✅ Pagado Bizum' },
+      { value: 'PENDIENTE_STRIPE', label: '⏳ Pendiente Stripe' },
+      { value: 'PAGADO_STRIPE', label: '✅ Pagado Stripe' },
+      { value: 'EN_IMPRESION', label: '🖨️ En impresión' },
+      { value: 'ENVIADO', label: '📦 Enviado' },
+      { value: 'CANCELADO', label: '❌ Cancelado' }
+    ];
+
+    function escHtml(v) {
+      return String(v ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function fmtEur(order) {
+      const raw = order.total ?? (order.total_cents != null ? Number(order.total_cents) / 100 : 0);
+      const num = Number(raw);
+      const safe = Number.isFinite(num) ? num : 0;
+      return safe.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    }
+
+    function showToast(title, lines, type = 'ok', durationMs = 5000) {
+      const stack = document.getElementById('toast-stack');
+      if (!stack) return;
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      const detailsHtml = Array.isArray(lines)
+        ? lines.map(l => `<div>${escHtml(l)}</div>`).join('')
+        : (lines ? `<div>${escHtml(lines)}</div>` : '');
+      el.innerHTML = `<div class="toast-body"><strong>${escHtml(title)}</strong>${detailsHtml}</div><button type="button" class="toast-close" aria-label="Cerrar">&times;</button>`;
+      el.querySelector('.toast-close').addEventListener('click', () => el.remove());
+      stack.appendChild(el);
+      if (durationMs > 0) {
+        setTimeout(() => { if (el.isConnected) el.remove(); }, durationMs);
+      }
+    }
+
+    function formatChannelResult(name, val) {
+      if (val == null) return `${name}: sin datos`;
+      if (typeof val === 'boolean') return `${name}: ${val ? 'OK' : 'Error'}`;
+      if (typeof val === 'string') return `${name}: ${val}`;
+      if (typeof val === 'object') {
+        const ok = val.ok === true;
+        const parts = [];
+        if (val.status != null) parts.push(`HTTP ${val.status}`);
+        if (val.id) parts.push(`id ${val.id}`);
+        if (val.error) parts.push(`error: ${val.error}`);
+        else if (val.message) parts.push(val.message);
+        const detail = parts.length ? ` (${parts.join(' · ')})` : '';
+        return `${name}: ${ok ? '✅ OK' : '❌ Error'}${detail}`;
+      }
+      return `${name}: ${String(val)}`;
+    }
+
+    async function refreshSiviseCraft() {
+      const site = SITES.find(s => s.id === 'sivisecraft');
+      if (!site) return;
+      try {
+        const res = await fetch(site.url, { headers: { 'X-Admin-Key': getKey() } });
+        state.data.sivisecraft = await res.json();
+        document.getElementById('updated-at').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+        renderActiveTab();
+      } catch (e) {
+        showToast('Error al recargar pedidos', e.message || 'Error de conexión', 'err', 6000);
+      }
+    }
+
+    async function updateOrderStatus(selectEl) {
+      const orderId = selectEl.dataset.orderId;
+      const prevStatus = selectEl.dataset.prevStatus || '';
+      const newStatus = selectEl.value;
+      if (!orderId || newStatus === prevStatus) return;
+
+      selectEl.disabled = true;
+      try {
+        const res = await fetch('https://www.sivisecraft.es/api/admin/order-status', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Key': getKey()
+          },
+          body: JSON.stringify({ order_id: orderId, status: newStatus })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          showToast('Estado actualizado', `Pedido ${orderId} → ${newStatus}`, 'ok', 4000);
+          await refreshSiviseCraft();
+        } else {
+          selectEl.value = prevStatus;
+          showToast('No se pudo actualizar el estado', data.error || `HTTP ${res.status}`, 'err', 7000);
+        }
+      } catch (e) {
+        selectEl.value = prevStatus;
+        showToast('Error de conexión', e.message || 'No se pudo contactar con SiviseCraft', 'err', 7000);
+      } finally {
+        if (selectEl.isConnected) selectEl.disabled = false;
+      }
+    }
+
+    async function testSiviseCraftNotifications(btnEl) {
+      const origText = btnEl.textContent;
+      btnEl.disabled = true;
+      btnEl.textContent = '🔔 Probando...';
+      try {
+        const res = await fetch('https://www.sivisecraft.es/api/admin/test-notifications', {
+          method: 'POST',
+          headers: { 'X-Admin-Key': getKey() }
+        });
+        const data = await res.json().catch(() => ({}));
+        const ntfyLine = formatChannelResult('ntfy', data.ntfy);
+        const resendLine = formatChannelResult('Resend', data.resend);
+        const ntfyOk = data.ntfy === true || data.ntfy?.ok === true;
+        const resendOk = data.resend === true || data.resend?.ok === true;
+        const lines = [ntfyLine, resendLine];
+        if (data.error) lines.push(`Error general: ${data.error}`);
+        const type = (!res.ok || (!ntfyOk && !resendOk)) ? 'err' : (ntfyOk && resendOk ? 'ok' : 'warn');
+        showToast('Diagnóstico de avisos (SiviseCraft)', lines, type, 12000);
+      } catch (e) {
+        showToast('Error al probar avisos', e.message || 'Error de conexión', 'err', 8000);
+      } finally {
+        if (btnEl.isConnected) {
+          btnEl.disabled = false;
+          btnEl.textContent = origText;
+        }
+      }
+    }
+
+    function renderOrderStatusSelect(order) {
+      const orderId = order.order_id || order.id || '';
+      const current = order.status || '';
+      const hasCurrent = ORDER_STATUS_OPTIONS.some(opt => opt.value === current);
+      const opts = hasCurrent
+        ? ORDER_STATUS_OPTIONS
+        : (current ? [{ value: current, label: current }, ...ORDER_STATUS_OPTIONS] : ORDER_STATUS_OPTIONS);
+      const optionsHtml = opts.map(opt =>
+        `<option value="${escHtml(opt.value)}"${opt.value === current ? ' selected' : ''}>${escHtml(opt.label)}</option>`
+      ).join('');
+      return `<select class="status-select" data-order-id="${escHtml(orderId)}" data-prev-status="${escHtml(current)}" onchange="updateOrderStatus(this)">${optionsHtml}</select>`;
     }
 
     function barsHTML(obj) {
@@ -326,7 +539,7 @@
           'Pedidos confirmados': orders.length
         });
         const ordersTable = orders.length
-          ? `<div style="overflow-x:auto;"><table style="min-width:460px;"><thead><tr><th>Pedido</th><th>Cliente</th><th>Pago</th><th>Total</th><th>Estado</th></tr></thead><tbody>${orders.map(o => `<tr><td><strong>${o.order_id || o.id || '—'}</strong></td><td>${o.customer_name || '—'}</td><td>${o.payment_method || '—'}</td><td><strong>${o.total || 0} €</strong></td><td>${o.status || '—'}</td></tr>`).join('')}</tbody></table></div>`
+          ? `<div style="overflow-x:auto;"><table style="min-width:580px;"><thead><tr><th>Pedido</th><th>Cliente</th><th>Pago</th><th>Total</th><th>Estado</th></tr></thead><tbody>${orders.map(o => `<tr><td><strong>${escHtml(o.order_id || o.id || '—')}</strong></td><td>${escHtml(o.customer_name || '—')}</td><td>${escHtml(o.payment_method || '—')}</td><td><strong>${fmtEur(o)}</strong></td><td>${renderOrderStatusSelect(o)}</td></tr>`).join('')}</tbody></table></div>`
           : '<p style="color:var(--muted); font-size:0.88rem;">Aún no hay pedidos confirmados en la web (solo intentos de prueba/checkout).</p>';
         extraBlock = `
           <div class="grid-2">
@@ -340,7 +553,10 @@
             </div>
           </div>
           <div class="card">
-            <h3>Pedidos confirmados (${orders.length})</h3>
+            <h3>
+              <span>Pedidos confirmados (${orders.length})</span>
+              <button type="button" class="btn-subtle" onclick="testSiviseCraftNotifications(this)">🔔 Probar Avisos</button>
+            </h3>
             ${ordersTable}
           </div>`;
       } else if (id === 'espaciosintra') {
