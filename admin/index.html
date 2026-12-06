@@ -776,6 +776,16 @@
               <div class="kpi-val">${k.album_pdf_exports || 0}</div>
               <div class="kpi-sub">Exportaciones de recuerdo</div>
             </div>
+            <div class="kpi blue">
+              <div class="kpi-label">👤 Interés en Perfil</div>
+              <div class="kpi-val">${k.profile_cta_clicks || 0} clics</div>
+              <div class="kpi-sub">Banner: ${ev['profile_cta_click:calendar_banner'] || 0} · Cabecera: ${ev['profile_cta_click:header'] || 0}</div>
+            </div>
+            <div class="kpi green">
+              <div class="kpi-label">🔑 Perfiles activos</div>
+              <div class="kpi-val">${k.profile_users_count || 0}</div>
+              <div class="kpi-sub">${k.profile_saved_calendars || 0} calendarios guardados</div>
+            </div>
           </div>
           <div class="grid-2">
             <div class="card">
