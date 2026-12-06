@@ -483,7 +483,8 @@
       const f = t.funnel || {};
       if (id === 'vadvent') {
         const k = d.kpis || {};
-        return `<strong>${k.total_primary || 0} calendarios</strong> · ${k.total_actions_ready || 0} sorpresas · Conv. ${t.landing_conversion_pct || 0} %`;
+        const sharedPart = (k.wrapped_shares || k.wrapped_opens) ? ` · ${k.wrapped_shares || 0} compartidos` : '';
+        return `<strong>${k.total_primary || 0} calendarios</strong> · ${k.total_actions_ready || 0} sorpresas${sharedPart} · Conv. ${t.landing_conversion_pct || 0} %`;
       }
       if (id === 'sivisecraft') {
         const orders = Array.isArray(d.recent_orders) ? d.recent_orders.length : 0;
@@ -742,6 +743,7 @@
       let extraBlock = '';
       if (id === 'vadvent') {
         const k = d.kpis || {};
+        const ev = d.breakdowns?.events || {};
         const modeMap = { '12x12': 'Compartido 12+12', '24gift': 'Regalo 24 días' };
         const themeMap = { romantic: 'Burdeos', cozy: 'Kraft', minimal: 'Minimal' };
         const items = (d.recent_items || []).slice(0, 10).map((c, idx) => {
@@ -750,9 +752,31 @@
           return `<tr><td><strong>${label}</strong></td><td>${dt}</td><td>${modeMap[c.mode] || c.mode || '—'}</td><td>${themeMap[c.theme] || c.theme || '—'}</td><td><strong>${c.ready_count ?? 0}</strong></td><td>${c.opened_count ?? 0}</td></tr>`;
         }).join('');
         const fbs = (d.feedback_reports || []).map(r =>
-          `<div style="padding:10px 12px; background:var(--soft); border-left:4px solid var(--blue); margin-bottom:8px;"><strong>${r.category}:</strong> «${r.message}»</div>`
+          `<div style="padding:10px 12px; background:var(--soft); border-left:4px solid var(--blue); margin-bottom:8px;"><strong>${escHtml(r.category)}:</strong> «${escHtml(r.message)}»</div>`
         ).join('') || '<p style="color:var(--muted); font-size:0.86rem;">Sin mensajes recientes.</p>';
         extraBlock = `
+          <div class="grid-kpi">
+            <div class="kpi blue">
+              <div class="kpi-label">✨ Aperturas Wrapped</div>
+              <div class="kpi-val">${k.wrapped_opens || 0}</div>
+              <div class="kpi-sub">Desde ventana: ${ev['wrapped_open:day_modal'] || 0} · Pestaña: ${ev['wrapped_open:tab'] || 0}</div>
+            </div>
+            <div class="kpi green">
+              <div class="kpi-label">📲 Compartidos (Stories / WA)</div>
+              <div class="kpi-val">${k.wrapped_shares || 0}</div>
+              <div class="kpi-sub">Postal día: ${ev['wrapped_share:day'] || 0} · Completo: ${ev['wrapped_share:summary'] || 0}</div>
+            </div>
+            <div class="kpi yellow">
+              <div class="kpi-label">⬇️ Descargas PNG</div>
+              <div class="kpi-val">${k.wrapped_downloads || 0}</div>
+              <div class="kpi-sub">Postal día: ${ev['wrapped_download:day'] || 0} · Completo: ${ev['wrapped_download:summary'] || 0}</div>
+            </div>
+            <div class="kpi red">
+              <div class="kpi-label">📄 Álbumes PDF</div>
+              <div class="kpi-val">${k.album_pdf_exports || 0}</div>
+              <div class="kpi-sub">Exportaciones de recuerdo</div>
+            </div>
+          </div>
           <div class="grid-2">
             <div class="card">
               <h3>Últimos calendarios creados (${k.total_primary || 0})</h3>
