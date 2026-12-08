@@ -244,7 +244,7 @@
       <span class="brand-tag">SIVISE</span>
       <div>
         <h1>Panel Único del Holding</h1>
-        <div class="subtitle">Las 4 webs en vivo con una sola contraseña · Analítica 100 % sin cookies</div>
+        <div class="subtitle">Las 5 webs en vivo con una sola contraseña · Analítica 100 % sin cookies</div>
       </div>
     </div>
     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
@@ -257,7 +257,7 @@
   <main class="container">
     <section id="auth-section" class="auth-box">
       <h2>Acceso único al Holding</h2>
-      <p>Introduce tu contraseña una sola vez para consultar en vivo las métricas de <strong>vAdvent</strong>, <strong>SiviseCraft</strong>, <strong>Espacio Sintra</strong> y <strong>Sivise Studio</strong>.</p>
+      <p>Introduce tu contraseña una sola vez para consultar en vivo las métricas de <strong>vAdvent</strong>, <strong>SiviseCraft</strong>, <strong>Espacio Sintra</strong>, <strong>Sivise Studio</strong> y <strong>Kura</strong>.</p>
       <form class="auth-form" onsubmit="event.preventDefault(); login();">
         <input type="password" id="admin-key-input" placeholder="Contraseña de administración" required>
         <button type="submit" class="btn">Entrar</button>
@@ -267,7 +267,8 @@
 
     <section id="dash-section" class="hidden">
       <div class="tabs">
-        <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">📊 Resumen Global (4 webs)</button>
+        <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">📊 Resumen Global (5 webs)</button>
+        <button class="tab-btn" data-tab="kura" onclick="switchTab('kura')">🔖 Kura</button>
         <button class="tab-btn" data-tab="vadvent" onclick="switchTab('vadvent')">🎄 vAdvent</button>
         <button class="tab-btn" data-tab="sivisecraft" onclick="switchTab('sivisecraft')">🛠️ SiviseCraft</button>
         <button class="tab-btn" data-tab="espaciosintra" onclick="switchTab('espaciosintra')">🎉 Espacio Sintra</button>
@@ -283,6 +284,7 @@
   <script>
     const KEY_STORAGE = 'sivise_holding_admin_key';
     const SITES = [
+      { id: 'kura', name: '🔖 Kura', url: 'https://trykura.app/api/admin/stats', web: 'https://trykura.app/' },
       { id: 'vadvent', name: '🎄 vAdvent', url: 'https://vadvent.fly.dev/api/admin/stats', web: 'https://vadvent.fly.dev/' },
       { id: 'sivisecraft', name: '🛠️ SiviseCraft', url: 'https://www.sivisecraft.es/api/admin/stats', web: 'https://www.sivisecraft.es/' },
       { id: 'espaciosintra', name: '🎉 Espacio Sintra', url: 'https://www.sivisecraft.es/api/admin/stats?project=espaciosintra', web: 'https://www.espaciosintra.es/' },
@@ -481,6 +483,10 @@
       if (!d || !d.ok) return 'Sin respuesta';
       const t = d.traffic || {};
       const f = t.funnel || {};
+      if (id === 'kura') {
+        const k = d.kpis || {};
+        return `<strong>${k.waitlist_leads || 0} waitlist</strong> · ${k.beta_users_active || 0}/${k.beta_users_invited || 0} beta · ${k.saved_items_total || 0} guardados`;
+      }
       if (id === 'vadvent') {
         const k = d.kpis || {};
         const sharedPart = (k.wrapped_shares || k.wrapped_opens) ? ` · ${k.wrapped_shares || 0} compartidos` : '';
@@ -686,11 +692,11 @@
         <div class="grid-kpi">
           <div class="kpi green">
             <div class="kpi-label">Estado de las webs</div>
-            <div class="kpi-val">${online} / 4</div>
+            <div class="kpi-val">${online} / ${SITES.length}</div>
             <div class="kpi-sub">Webs respondiendo en tiempo real</div>
           </div>
           <div class="kpi blue">
-            <div class="kpi-label">Visitas hoy (4 webs)</div>
+            <div class="kpi-label">Visitas hoy (${SITES.length} webs)</div>
             <div class="kpi-val">${todayPV}</div>
             <div class="kpi-sub">${todayUV} visitantes únicos hoy</div>
           </div>
@@ -706,7 +712,7 @@
           </div>
         </div>
 
-        ${renderDailyChartCard(aggregateGlobalDaily(), 'Evolución diaria del Holding (4 webs)', 'Conversiones')}
+        ${renderDailyChartCard(aggregateGlobalDaily(), `Evolución diaria del Holding (${SITES.length} webs)`, 'Conversiones')}
 
         <div class="table-wrap">
           <table>
@@ -741,7 +747,46 @@
       const mobPct = totDev ? Math.round(((dev.mobile || 0) / totDev) * 100) : 0;
 
       let extraBlock = '';
-      if (id === 'vadvent') {
+      if (id === 'kura') {
+        const k = d.kpis || {};
+        const ai = d.ai_usage || {};
+        const bk = d.backup || {};
+        const lastBk = bk.last_run || null;
+        const bkStatus = bk.configured
+          ? (lastBk ? `✅ ${escHtml(lastBk.backup_date)} · ${Math.round((lastBk.size_bytes || 0) / 1024)} KB` : '🟡 Configurado (pendiente 1.ª copia)')
+          : '⚪ Sin configurar';
+        const kuraProductBars = barsHTML({
+          'Apuntados lista de espera': k.waitlist_leads || 0,
+          'Usuarios beta invitados': k.beta_users_invited || 0,
+          'Usuarios beta activos': k.beta_users_active || 0,
+          'Cuentas X conectadas': k.x_connections || 0,
+          'Cuentas Instagram conectadas': k.ig_connections || 0,
+          'Guardados totales': k.saved_items_total || 0,
+          'Guardados X': k.saved_items_x || 0,
+          'Guardados Instagram': k.saved_items_instagram || 0
+        });
+        const fbs = (d.feedback_reports || []).map(r =>
+          `<div style="padding:10px 12px; background:var(--soft); border-left:4px solid var(--blue); margin-bottom:8px;"><strong>${escHtml(r.category)}:</strong> «${escHtml(r.message)}»</div>`
+        ).join('') || '<p style="color:var(--muted); font-size:0.86rem;">Sin mensajes recientes.</p>';
+        extraBlock = `
+          <div class="grid-2">
+            <div class="card">
+              <h3>Producto y adopción Kura Beta</h3>
+              ${kuraProductBars}
+            </div>
+            <div class="card">
+              <h3>Consumo IA (30d) y Backup R2</h3>
+              <div style="font-size:0.88rem; line-height:1.75; margin-bottom:16px;">
+                <div><strong>Llamadas IA (30d):</strong> ${ai.calls_30d || 0} (total: ${ai.calls_total || 0})</div>
+                <div><strong>Tokens (30d):</strong> ${(ai.total_tokens_30d || 0).toLocaleString('es-ES')}</div>
+                <div><strong>Coste estimado (30d):</strong> ${(ai.estimated_cost_30d_eur || 0).toLocaleString('es-ES', { minimumFractionDigits: 4, maximumFractionDigits: 4 })} €</div>
+                <div><strong>Backup R2 UE:</strong> ${bkStatus}</div>
+              </div>
+              <h3>Mensajes de usuarios (${(d.feedback_reports || []).length})</h3>
+              ${fbs}
+            </div>
+          </div>`;
+      } else if (id === 'vadvent') {
         const k = d.kpis || {};
         const ev = d.breakdowns?.events || {};
         const modeMap = { '12x12': 'Compartido 12+12', '24gift': 'Regalo 24 días' };
@@ -888,7 +933,7 @@
           </div>
         </div>
 
-        ${renderDailyChartCard(t.daily, `Evolución diaria · ${site.name}`, id === 'vadvent' ? 'Calendarios' : (id === 'sivisecraft' ? 'Pedidos' : (id === 'espaciosintra' ? 'Clics WA/Tel' : 'Consultas')))}
+        ${renderDailyChartCard(t.daily, `Evolución diaria · ${site.name}`, id === 'kura' ? 'Waitlist' : (id === 'vadvent' ? 'Calendarios' : (id === 'sivisecraft' ? 'Pedidos' : (id === 'espaciosintra' ? 'Clics WA/Tel' : 'Consultas'))))}
 
         <div class="grid-2">
           <div class="card">
