@@ -831,6 +831,11 @@
               <div class="kpi-val">${k.profile_users_count || 0}</div>
               <div class="kpi-sub">${k.profile_saved_calendars || 0} calendarios guardados</div>
             </div>
+            <div class="kpi yellow">
+              <div class="kpi-label">👑 Promo LaCarta</div>
+              <div class="kpi-val">${k.lacarta_promo_clicks || 0} clics</div>
+              <div class="kpi-sub">Popup: ${(ev['lacarta_promo_click:popup_v1'] || 0) + (ev['lacarta_promo_click:popup_v2'] || 0)} · Header: ${ev['lacarta_promo_click:header'] || 0} · Vistas: ${k.lacarta_promo_shown || 0}</div>
+            </div>
           </div>
           <div class="grid-2">
             <div class="card">
