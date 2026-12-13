@@ -455,7 +455,7 @@
       if (Array.isArray(obj)) {
         entries = obj.map(item => {
           const label = item.product || item.name || item.path || item.page || item.target || item.referrer || item.label || 'Otro';
-          const val = Number(item.count ?? item.views ?? item.c ?? item.total ?? 0);
+          const val = Number(item.count ?? item.pageviews ?? item.views ?? item.c ?? item.total ?? 0);
           return [label, val];
         });
       } else if (obj && typeof obj === 'object') {
@@ -873,6 +873,10 @@
               <h3>Embudo de compra completo</h3>
               ${funnelBars}
             </div>
+          </div>
+          <div class="card">
+            <h3>Páginas más visitadas (Web y Landings)</h3>
+            ${barsHTML(t.top_pages)}
           </div>
           <div class="card">
             <h3>
