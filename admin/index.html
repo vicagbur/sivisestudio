@@ -462,13 +462,16 @@
           headers: { 'X-Admin-Key': getKey() }
         });
         const data = await res.json().catch(() => ({}));
-        const ntfyLine = formatChannelResult('ntfy', data.ntfy);
+        const hasTelegram = data.telegram !== undefined;
+        const pushChannelName = hasTelegram ? 'Telegram' : 'ntfy';
+        const pushResult = hasTelegram ? data.telegram : data.ntfy;
+        const pushLine = formatChannelResult(pushChannelName, pushResult);
         const resendLine = formatChannelResult('Resend', data.resend);
-        const ntfyOk = data.ntfy === true || data.ntfy?.ok === true;
+        const pushOk = pushResult === true || pushResult?.ok === true;
         const resendOk = data.resend === true || data.resend?.ok === true;
-        const lines = [ntfyLine, resendLine];
+        const lines = [pushLine, resendLine];
         if (data.error) lines.push(`Error general: ${data.error}`);
-        const type = (!res.ok || (!ntfyOk && !resendOk)) ? 'err' : (ntfyOk && resendOk ? 'ok' : 'warn');
+        const type = (!res.ok || (!pushOk && !resendOk)) ? 'err' : (pushOk && resendOk ? 'ok' : 'warn');
         showToast('Diagnóstico de avisos (SiviseCraft)', lines, type, 12000);
       } catch (e) {
         showToast('Error al probar avisos', e.message || 'Error de conexión', 'err', 8000);
